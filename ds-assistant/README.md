@@ -2,7 +2,7 @@
 
 The text library the assistant runs on. Each stage is written as a playbook, each technique as a recipe card with tested code, and the app's job is to match a question to a recipe, fill in its blanks, check it, run it and explain the result.
 
-79 recipes across 5 stages. Every recipe's code runs in the test suite on synthetic data with a known answer (94 tests). The library has been run on one real case so far, INN Hotels, which found 2 bugs and 9 gaps; see [`cases/inn_hotels`](cases/inn_hotels/README.md).
+98 recipes across 9 stages in two tracks: modeling (stages 1 to 5) and product analytics (stages 6 to 9). Every recipe's code runs in the test suite on synthetic data with a known answer (113 tests), and the SQL versions of the core product metrics are run in SQLite and checked against the Python. The library has been run on one real case so far, INN Hotels, which found 2 bugs and 9 gaps; see [`cases/inn_hotels`](cases/inn_hotels/README.md).
 
 ```
 playbooks/   the process: questions in order, the measure, the rule, the gate
@@ -44,6 +44,12 @@ print(lib.signature("threshold_from_cost"))
 | 3 Tests | 11 | Welch t, paired t, two-proportion z, chi-square, ANOVA + Tukey, Mann-Whitney, assumptions, bootstrap CI, power, multiple testing, A/B readout with SRM |
 | 4 Build | 36 | splits (plain or grouped), imputing, transforms, encoding, VIF, resampling; OLS, lasso/ridge, logistic odds with p-value elimination and a linearity check, pruned trees with rules, ensembles, tuning, stacking, Poisson, K-means, hierarchical, PCA, isolation forest, Kaplan-Meier, Cox, basket pairs; 3 forecasters; text baseline, LLM extraction, RAG, text-to-SQL |
 | 5 Validate | 18 | metrics, cost or curve-based threshold, value captured, overfit gap, CV stability, business-unit error, calibration, lift and KS, permutation importance, segment fairness, cluster stability, drift (PSI), dummy baselines, locked test eval, money impact, forecast backtest, LLM eval |
+| 6 Product metrics | 4 | DAU/WAU/MAU and stickiness, ordered funnels, day-N retention (all three with SQL), goals set against a simulated baseline |
+| 7 Experiments | 8 | power for mean metrics, delta-method ratio metrics, CUPED, sequential boundaries, novelty check, segment effects with an interaction test, cluster-randomized readout, decision scorecard with guardrails |
+| 8 Causal, no experiment | 3 | difference-in-differences with a pre-trend check, synthetic control with placebos, propensity matching with a balance check |
+| 9 Diagnose a movement | 4 | anomaly flag against the same weekday, drill-down by segment, mix vs rate decomposition with a Simpson's check, metric tree contributions |
+
+Stage 1 routes a product question (a metric, a launch, an experiment, a metric that moved) to stages 6 to 9 instead of the modeling track.
 
 ## Card format
 
@@ -66,7 +72,7 @@ source: [ReneWind, INN Hotels]
 ## Report as
 ## Common mistakes
 ## Code
-(one python block)
+(one python block; product metric cards also carry a ```sql block, tested against the Python)
 ```
 
 `lib.check()` enforces all of that, and the test suite runs it.

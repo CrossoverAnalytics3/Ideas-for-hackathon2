@@ -23,6 +23,10 @@ Output: `cases/<case>.md`, filled from `cases/_template.md`
 5. What happens today without a model?
    Measure: the current rule and its results (the baseline policy)
    Recipe: none (used later by baseline_comparison and business_impact)
+5b. Is this a product question rather than a prediction?
+   Measure: whether the decision is about a metric, a launch, an experiment or a metric that moved
+   Rule: yes -> the product track: metrics (Stage 6), experiments (Stage 7), no experiment possible (Stage 8), a metric moved (Stage 9)
+   Recipe: none
 6. Is this an experiment rather than a model?
    Measure: whether the question is "does X cause Y?"
    Rule: causal question + ability to randomize -> plan an A/B test, size it now

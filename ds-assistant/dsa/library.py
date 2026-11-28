@@ -25,6 +25,7 @@ REQUIRED_FIELDS = [
 ]
 REQUIRED_SECTIONS = ["## Read it", "## Report as", "## Common mistakes", "## Code"]
 CODE_RE = re.compile(r"```python\n(.*?)```", re.S)
+SQL_RE = re.compile(r"```sql\n(.*?)```", re.S)
 RECIPE_REF_RE = re.compile(r"Recipe:\s*([a-z0-9_, ]+)")
 
 
@@ -35,6 +36,12 @@ class Recipe:
     meta: dict
     body: str
     code: str
+
+    @property
+    def sql(self) -> str | None:
+        """The card's SQL version, if it has one (```sql block)."""
+        m = SQL_RE.search(self.body)
+        return m.group(1) if m else None
 
     @property
     def entry(self) -> str:

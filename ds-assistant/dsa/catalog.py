@@ -6,7 +6,9 @@ from pathlib import Path
 from .library import ROOT, load_library
 
 STAGES = {2: "Stage 2: Guided EDA", 3: "Stage 3: Hypothesis tests",
-          4: "Stage 4: Route and build", 5: "Stage 5: Validate and translate"}
+          4: "Stage 4: Route and build", 5: "Stage 5: Validate and translate",
+          6: "Stage 6: Product metrics", 7: "Stage 7: Experiments at scale",
+          8: "Stage 8: Causal inference without an experiment", 9: "Stage 9: Diagnose a metric movement"}
 
 
 def render(lib=None) -> str:
