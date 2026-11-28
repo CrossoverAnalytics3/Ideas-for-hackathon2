@@ -1,0 +1,36 @@
+# Stage 1: Decision context
+
+Goal: write the decision contract before touching data.
+Inputs: a conversation with the business owner
+Output: `cases/<case>.md`, filled from `cases/_template.md`
+
+1. What decision will this change?
+   Measure: one sentence naming who acts, on what, and when
+   Rule: no decision -> stop and treat it as a reporting request
+   Recipe: none
+2. What is one unit, and what's the target?
+   Measure: the unit (booking, machine, customer) and the target's exact definition
+   Rule: the target must be known only after the moment of decision
+   Recipe: none
+3. When is the prediction made, and what's known then?
+   Measure: a list of fields available at decision time
+   Rule: any field filled in after that moment is banned from features
+   Recipe: none
+4. What does each kind of error cost?
+   Measure: cost of a miss, cost of a false alarm, value of a catch (in money)
+   Rule: costs come from the business owner, written down, with a date
+   Recipe: none (used later by threshold_from_cost and business_impact)
+5. What happens today without a model?
+   Measure: the current rule and its results (the baseline policy)
+   Recipe: none (used later by baseline_comparison and business_impact)
+6. Is this an experiment rather than a model?
+   Measure: whether the question is "does X cause Y?"
+   Rule: causal question + ability to randomize -> plan an A/B test, size it now
+   Recipe: power_sample_size
+7. What would success be worth?
+   Measure: a back-of-envelope value with the costs from question 4
+   Rule: if a perfect model can't pay for the work, stop here
+   Recipe: business_impact
+
+Output: the decision contract (text, with the owner's name and date)
+Gate: no data access until questions 1 to 5 have answers
