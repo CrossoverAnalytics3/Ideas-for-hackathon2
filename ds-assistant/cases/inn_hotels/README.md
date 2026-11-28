@@ -1,9 +1,10 @@
 # Case: INN Hotels cancellations
 
-Two things live here:
+Three things live here:
 
 1. **`INNHotels_FullCode_Solution.ipynb` / `.html`**: the full-code solution, written from scratch against the course template and rubric. The `.html` is the submission format.
 2. **`library_vs_notebook.py`**: the recipe library run on the same data, before and after the fixes this case exposed.
+3. **`LOWCODE_VS_FULLCODE.md`**: the course's low-code template, filled in and run (`INNHotels_LowCode_Filled.ipynb`), compared stage by stage with the full-code flow. `lowcode_diagnostics.py` measures what the template's steps can't see.
 
 `INNHotelsGroup.csv` is git-ignored. Put it in this folder to rerun either one.
 
@@ -17,7 +18,7 @@ Two things live here:
 
 ## What the notebook found
 
-- **Group bookings:** 37.4% of rows share every detail with another booking, and 95.8% of those groups share one outcome. A random split inflates the trees: the unpruned tree scores 0.97 F1 on rooms whose group it saw and 0.64 on new groups. The notebook splits and cross-validates by group.
+- **Group bookings:** 37.4% of rows share every detail with another booking, and 95.8% of those groups share one outcome. A random split inflates the trees: the unpruned tree scores 0.97 F1 on rooms whose group it saw and 0.64 on new groups. Part of that gap is that group bookings are easier to predict (logistic regression, which can't memorize, also scores 0.74 against 0.65), but the tree's gap is 3 times larger. The notebook splits and cross-validates by group.
 - **Best model:** a post-pruned decision tree, 51 leaves, test F1 0.757 (accuracy 83.7%). Tuned logistic regression: 0.702 at threshold 0.33, with recall 79.8%.
 - **Drivers:** lead time, then special requests, channel (Online) and price. Bookings made 151+ days ahead at over 100 euros cancel 98% of the time (3,055 bookings).
 - **Blind spot:** both models catch only 17% of Corporate cancellations.
