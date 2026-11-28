@@ -18,6 +18,9 @@ def test_missing_and_duplicates(R, clf_df):
     out = R("missing_and_duplicates")(df, id_col="booking_id", flag_pct=0.01)
     assert out["duplicate_rows"] == 2 and out["duplicate_ids"] == 2
     assert out["flagged"] == ["price"]
+    copies = pd.concat([clf_df, clf_df.head(5).assign(booking_id=lambda d: d.booking_id + 10_000)])
+    out2 = R("missing_and_duplicates")(copies, id_col="booking_id")
+    assert out2["duplicate_rows"] == 0 and out2["duplicate_rows_ignoring_id"] == 5
 
 
 def test_target_balance(R):
@@ -32,6 +35,9 @@ def test_domain_rules(R):
                        "checkout": pd.to_datetime(["2024-01-03", "2024-01-01", "2024-01-05"])})
     out = R("domain_rules")(df, {"neg_price": "price < 0", "order": "checkout < checkin"})
     assert out["neg_price"]["violations"] == 1 and out["order"]["example_index"] == [1]
+    parts = pd.DataFrame({"y": [2018, 2018, 2020], "m": [2, 3, 2], "d": [29, 1, 29]})
+    bad = R("domain_rules")(parts, {}, date_parts={"no_such_date": ("y", "m", "d")})
+    assert bad["no_such_date"]["violations"] == 1 and bad["no_such_date"]["example_index"] == [0]
 
 
 def test_univariate_profile(R, clf_df):
@@ -78,6 +84,14 @@ def test_leakage_scan(R, clf_df):
     out = R("leakage_scan")(X, clf_df["canceled"])
     assert out.index[0] == "refund_amount" and out.loc["refund_amount", "flagged"]
     assert not out.loc["noise", "flagged"]
+
+
+def test_leakage_scan_handles_text_columns(R, clf_df):
+    # regression test: found on INN Hotels, where text columns crashed the scan
+    X = clf_df[["segment", "lead_time"]].copy()
+    X["status_note"] = np.where(clf_df["canceled"] == 1, "refund issued", "checked in")
+    out = R("leakage_scan")(X, clf_df["canceled"])
+    assert out.loc["status_note", "flagged"] and not out.loc["segment", "flagged"]
 
 
 def test_cohort_retention(R):

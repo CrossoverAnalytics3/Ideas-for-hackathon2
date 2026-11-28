@@ -2,13 +2,13 @@
 
 The text library the assistant runs on. Each stage is written as a playbook, each technique as a recipe card with tested code, and the app's job is to match a question to a recipe, fill in its blanks, check it, run it and explain the result.
 
-74 recipes across 5 stages. Every recipe's code runs in the test suite on synthetic data with a known answer (84 tests).
+79 recipes across 5 stages. Every recipe's code runs in the test suite on synthetic data with a known answer (94 tests). The library has been run on one real case so far, INN Hotels, which found 2 bugs and 9 gaps; see [`cases/inn_hotels`](cases/inn_hotels/README.md).
 
 ```
 playbooks/   the process: questions in order, the measure, the rule, the gate
 recipes/     one card per technique
   eda/ tests/ prep/ models/ forecast/ validate/ text/
-cases/       the decision contract and data dictionary for one project
+cases/       decision contracts; inn_hotels/ holds a full solution and the library run on it
 dsa/         loader, consistency checker, catalog generator, Claude adapter
 tests/       every recipe exercised on data with a known answer
 CATALOG.md   generated index of all recipes, by stage
@@ -40,10 +40,10 @@ print(lib.signature("threshold_from_cost"))
 | Stage | Recipes | Covers |
 |---|---|---|
 | 1 Context | (case file) | decision, unit, costs, baseline policy; uses `power_sample_size` and `business_impact` |
-| 2 EDA | 13 | overview, missing, balance, domain rules, profiles, target links, correlation, leakage scan, time coverage, cohorts, RFM, tiered fees |
+| 2 EDA | 14 | overview, missing, duplicate groups, balance, domain rules, profiles, target links, correlation, leakage scan, time coverage, cohorts, RFM, tiered fees |
 | 3 Tests | 11 | Welch t, paired t, two-proportion z, chi-square, ANOVA + Tukey, Mann-Whitney, assumptions, bootstrap CI, power, multiple testing, A/B readout with SRM |
-| 4 Build | 34 | splits, imputing, transforms, encoding, VIF, resampling; OLS, lasso/ridge, logistic odds, pruned trees, ensembles, tuning, stacking, Poisson, K-means, hierarchical, PCA, isolation forest, Kaplan-Meier, Cox, basket pairs; 3 forecasters; text baseline, LLM extraction, RAG, text-to-SQL |
-| 5 Validate | 16 | metrics, cost threshold, overfit gap, CV stability, business-unit error, calibration, lift and KS, permutation importance, segment fairness, cluster stability, drift (PSI), dummy baselines, locked test eval, money impact, forecast backtest, LLM eval |
+| 4 Build | 36 | splits (plain or grouped), imputing, transforms, encoding, VIF, resampling; OLS, lasso/ridge, logistic odds with p-value elimination and a linearity check, pruned trees with rules, ensembles, tuning, stacking, Poisson, K-means, hierarchical, PCA, isolation forest, Kaplan-Meier, Cox, basket pairs; 3 forecasters; text baseline, LLM extraction, RAG, text-to-SQL |
+| 5 Validate | 18 | metrics, cost or curve-based threshold, value captured, overfit gap, CV stability, business-unit error, calibration, lift and KS, permutation importance, segment fairness, cluster stability, drift (PSI), dummy baselines, locked test eval, money impact, forecast backtest, LLM eval |
 
 ## Card format
 

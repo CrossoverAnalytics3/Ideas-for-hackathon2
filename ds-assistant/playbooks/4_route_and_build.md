@@ -21,6 +21,7 @@ Inputs: decision contract, Stage 2 and 3 findings
 
 1. Split first.
    Rule: time-ordered or predicting the future -> time split; otherwise stratified
+   Rule: duplicate_groups said split_by_group -> stratified_split with group_col
    Recipe: stratified_split, time_based_split
 2. Fix impossible values found by domain_rules.
    Recipe: fix_impossible_values
@@ -42,13 +43,15 @@ Inputs: decision contract, Stage 2 and 3 findings
 Always in this order, each one judged on validation:
 
 1. An explainable model first.
-   - classification -> Recipe: logistic_regression_odds, decision_tree_pruned
+   - classification -> Recipe: logit_pvalue_elimination, logistic_regression_odds, decision_tree_pruned
+   - check each continuous feature's shape before reading its coefficient -> Recipe: logit_linearity_check
    - regression -> Recipe: linear_regression_ols, regularized_regression
 2. Ensembles, compared on equal footing.
    Measure: train vs val score and the gap
    Recipe: tree_ensembles_compare
 3. Tune the top 2 or 3.
    Rule: if the top combos sit within one CV std, pick the simplest
+   Rule: grouped split -> pass groups so folds keep groups together
    Recipe: hyperparameter_search
 4. Stack only if tuned models are close and differ in their mistakes.
    Recipe: stacking_ensemble

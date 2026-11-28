@@ -42,9 +42,9 @@ def leakage_scan(X, y, auc_flag=0.95, seed=0):
     for c in X.columns:
         col = X[[c]]
         if col[c].dtype.kind in "biuf":
-            feat = col.fillna(col[c].median())
-        else:
-            feat = pd.get_dummies(col[c].astype(str), dummy_na=True)
+            feat = col.fillna(col[c].median()).to_numpy(dtype=float)
+        else:  # plain arrays: dummy columns can include a NaN name, which sklearn rejects
+            feat = pd.get_dummies(col[c].astype(str), dummy_na=True).to_numpy(dtype=float)
         p = cross_val_predict(DecisionTreeClassifier(max_depth=3, random_state=seed),
                               feat, y, cv=cv, method="predict_proba")[:, 1]
         auc = roc_auc_score(y, p)

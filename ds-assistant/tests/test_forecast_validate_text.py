@@ -124,6 +124,15 @@ def test_segment_performance(R):
     assert out.attrs["overall"] == pytest.approx(0.7)
 
 
+def test_segment_performance_undefined_recall(R):
+    # regression test from INN Hotels: a segment with no positives has no recall
+    y = np.array([1, 0, 1, 0] * 20 + [0] * 40)
+    p = np.array([1, 0, 0, 0] * 20 + [0] * 40)
+    seg = ["online"] * 80 + ["complementary"] * 40
+    out = R("segment_performance")(y, p, seg, metric="recall", min_n=10)
+    assert np.isnan(out.loc["complementary", "recall"]) and not out.loc["complementary", "flagged"]
+
+
 def test_cluster_stability(R, blobs):
     X, _ = blobs
     good = R("cluster_stability")(X, k=3, n_boot=8)

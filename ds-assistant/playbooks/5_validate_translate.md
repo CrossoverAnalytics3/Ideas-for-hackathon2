@@ -22,7 +22,8 @@ Inputs: candidate models, validation data, decision contract
 5. Where should the cutoff be?
    Measure: total cost at each threshold, on validation
    Rule: never pick it on test
-   Recipe: threshold_from_cost
+   Rule: no agreed costs yet -> threshold_from_curves, then ask for costs
+   Recipe: threshold_from_cost, threshold_from_curves
 6. Can we trust the probabilities? (when the probability itself is used)
    Recipe: calibration_check
 7. How well does it rank? (when only the top N get action)
@@ -38,7 +39,8 @@ Inputs: candidate models, validation data, decision contract
     Recipe: holdout_final_eval
 11. What is it worth?
     Measure: net value vs "act on nobody" and "act on everyone"
-    Recipe: business_impact
+    Rule: no agreed costs but rows carry money (revenue, order value) -> value_capture
+    Recipe: business_impact, value_capture
 12. How will we know when it breaks?
     Measure: PSI per feature on each new batch
     Rule: PSI over 0.25 on a top feature -> recheck performance before trusting scores

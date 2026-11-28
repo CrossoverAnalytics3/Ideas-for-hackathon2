@@ -7,14 +7,19 @@ Inputs: decision contract, dataset
    Measure: rows vs unique IDs
    Recipe: data_overview
 2. Anything missing or duplicated?
-   Measure: null % per column, duplicate rows
+   Measure: null % per column, duplicate rows (with and without the ID column)
+   Rule: many duplicates once the ID is ignored -> question 2b
    Recipe: missing_and_duplicates
+2b. Are identical rows really one event? (group bookings, multi-item orders)
+   Measure: share of rows in groups, outcome agreement within groups
+   Rule: split_by_group True -> pass group_id to every split and CV in Stage 4
+   Recipe: duplicate_groups
 3. How is the target split?
    Measure: class shares
    Rule: minority under 20% -> flag imbalance for Stage 4
    Recipe: target_balance
 4. Any values that can't be real?
-   Measure: count of impossible values (negative counts, dates out of order)
+   Measure: count of impossible values (negative counts, dates out of order, dates that don't exist)
    Recipe: domain_rules
 5. What shape is each variable?
    Measure: skew, IQR outliers

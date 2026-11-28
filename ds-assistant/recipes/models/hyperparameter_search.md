@@ -15,6 +15,7 @@ inputs:
   - n_iter: combos to try for random search
   - cv: number of folds
   - seed: random seed
+  - groups: group ID per training row to keep groups inside one fold (from duplicate_groups), or None
 returns: dict with best_params, best_cv_score, best_cv_std, best_train_score, top (top 5 combos), best_estimator (refit on all of train)
 prechecks:
   - search runs on train only; validation and test stay out
@@ -23,6 +24,8 @@ source: [EasyVisa, ReneWind]
 ---
 ## Read it
 `best_cv_std` tells you whether the winner is really better: if the top 5 sit within one standard deviation of each other, pick the simplest. A train score far above the CV score means the grid allowed too much complexity.
+
+Pass `groups` when the split was grouped: plain folds would put rows of one group in both the fitting and the scoring part of each fold, and the search would favor models that memorize groups.
 
 Random search with 30 to 60 draws usually finds a combo close to the grid's best at a fraction of the cost.
 
@@ -36,17 +39,22 @@ Random search with 30 to 60 draws usually finds a combo close to the grid's best
 ## Code
 ```python
 import pandas as pd
-from sklearn.model_selection import GridSearchCV, RandomizedSearchCV
+from sklearn.base import is_classifier
+from sklearn.model_selection import (GridSearchCV, GroupKFold, RandomizedSearchCV,
+                                     StratifiedGroupKFold)
 
 
 def hyperparameter_search(estimator, param_grid, X_train, y_train, scoring,
-                          search="random", n_iter=30, cv=5, seed=1):
+                          search="random", n_iter=30, cv=5, seed=1, groups=None):
+    if groups is not None:
+        cv = (StratifiedGroupKFold(cv, shuffle=True, random_state=seed) if is_classifier(estimator)
+              else GroupKFold(cv))
     common = dict(scoring=scoring, cv=cv, n_jobs=-1, return_train_score=True, refit=True)
     if search == "grid":
         s = GridSearchCV(estimator, param_grid, **common)
     else:
         s = RandomizedSearchCV(estimator, param_grid, n_iter=n_iter, random_state=seed, **common)
-    s.fit(X_train, y_train)
+    s.fit(X_train, y_train, groups=groups)
     r = pd.DataFrame(s.cv_results_)
     i = s.best_index_
     top = r.sort_values("rank_test_score")[["params", "mean_test_score", "std_test_score",

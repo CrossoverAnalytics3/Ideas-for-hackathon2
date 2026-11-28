@@ -24,8 +24,11 @@ A model with 80% recall overall can have 50% recall for one region. Flagged segm
 ## Report as
 "Recall is {overall:.0%} overall but {worst:.0%} for {segment} (n={n}); we'll {action}."
 
+A segment with no actual positives has no recall (and one with no flagged rows has no precision); those show as NaN. On INN Hotels, Complementary stays never cancel, so their recall is undefined, and an earlier version of this card wrongly reported it as 0.
+
 ## Common mistakes
 - Flagging a segment of 12 rows.
+- Reading recall 0 for a segment that has no positives at all.
 - Checking only the overall score.
 
 ## Code
@@ -46,9 +49,12 @@ def segment_performance(y_true, y_pred, segments, metric="recall", min_n=30, gap
     rows = []
     for g in pd.unique(s):
         m = s == g
-        v = float(f(y[m], p[m]))
-        rows.append({"segment": g, "n": int(m.sum()), metric: v, "gap_vs_overall": v - overall,
-                     "flagged": bool(m.sum() >= min_n and abs(v - overall) > gap_flag)})
+        # recall needs actual positives, precision needs predicted positives; otherwise undefined
+        undefined = (metric == "recall" and y[m].sum() == 0) or (metric == "precision" and p[m].sum() == 0)
+        v = float("nan") if undefined else float(f(y[m], p[m]))
+        rows.append({"segment": g, "n": int(m.sum()), "positives": int(np.sum(y[m] == 1)), metric: v,
+                     "gap_vs_overall": v - overall,
+                     "flagged": bool(not undefined and m.sum() >= min_n and abs(v - overall) > gap_flag)})
     out = pd.DataFrame(rows).set_index("segment").sort_values(metric)
     out.attrs["overall"] = overall
     return out

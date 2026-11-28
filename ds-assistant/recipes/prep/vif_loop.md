@@ -21,6 +21,8 @@ VIF says how much a coefficient's variance is inflated by correlation with other
 
 Check each drop with the business. If they care about a dropped feature, keep it and drop its partner instead (add it to `keep`).
 
+Dummy levels of one categorical variable inflate each other's VIF because they nearly add up to 1 (on INN Hotels, the Online and Offline segment levels scored 65 to 75). Dropping one silently changes what the remaining levels compare against. Put the levels of a variable you want to keep in `keep`, and let logit_pvalue_elimination decide on the levels instead.
+
 ## Report as
 "Dropped {dropped} because they repeat information in other features (VIF above {threshold})."
 
