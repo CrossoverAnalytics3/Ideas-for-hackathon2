@@ -7,9 +7,9 @@ Inputs: the metric, its definition (Stage 6), daily history, dimensions
    Measure: deviation from the same weekday over recent weeks, in robust z-scores
    Rule: |z| under 2 -> noise, stop here
    Recipe: metric_anomaly_flag
-2. Is it a measurement problem?
-   Measure: logging changes, pipeline delays, partial days, a definition change, holidays
-   Recipe: none
+2. Is it a measurement or calendar problem?
+   Measure: logging changes, pipeline delays, partial days, a definition change; open days and holidays in each period
+   Recipe: calendar_adjusted_change
 3. Which input moved?
    Measure: the metric tree, contribution per factor
    Recipe: metric_tree_decomposition

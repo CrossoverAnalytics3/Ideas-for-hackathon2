@@ -94,16 +94,36 @@ def test_retention_curve_known_answer_and_sql(R, lib, activity):
     assert full.loc[7, "ci_low"] < full.loc[7, "rate"] < full.loc[7, "ci_high"]
 
 
-def test_goal_from_forecast(R):
+def test_goal_from_forecast_ets(R):
     rng = np.random.default_rng(0)
     idx = pd.date_range("2024-01-01", periods=180, freq="D")
     y = 1000 + 2 * np.arange(180) + 80 * (idx.dayofweek >= 5) + rng.normal(0, 20, 180)
     out = R("goal_from_forecast")(pd.Series(y, index=idx), horizon=30, target_lift=0.05, n_sims=300)
+    assert out["method"] == "ets" and out["warning"] is None
     assert out["baseline_p10"] < out["baseline_p50"] < out["baseline_p90"]
     assert out["target"] == pytest.approx(out["baseline_p50"] * 1.05)
     assert out["prob_baseline_reaches_target"] < 0.05
     easy = R("goal_from_forecast")(pd.Series(y, index=idx), horizon=30, target_lift=0.0, n_sims=300)
     assert 0.4 < easy["prob_baseline_reaches_target"] < 0.6
+
+
+def test_goal_from_forecast_yoy_sees_the_yearly_peak(R):
+    # regression test from Online Retail II: a big Q4 peak that a weekly-pattern model can't see
+    rng = np.random.default_rng(1)
+    idx = pd.date_range("2022-01-01", "2024-08-31", freq="D")
+    doy = idx.dayofyear.to_numpy()
+    years = (idx.year - 2022).to_numpy()
+    level = 1000 * 1.10 ** years * (1 + 1.5 * np.exp(-((doy - 320) / 25) ** 2))
+    y = pd.Series(level * rng.lognormal(0, 0.05, len(idx)), index=idx)
+    future = pd.date_range("2024-09-01", periods=91, freq="D")
+    actual = (1000 * 1.10 ** 2 * (1 + 1.5 * np.exp(-((future.dayofyear.to_numpy() - 320) / 25) ** 2))).sum()
+    yoy = R("goal_from_forecast")(y, horizon=91, n_sims=500)
+    assert yoy["method"] == "yoy"
+    assert yoy["baseline_p10"] < actual < yoy["baseline_p90"]
+    assert yoy["baseline_p50"] == pytest.approx(actual, rel=0.05)
+    with pytest.warns(UserWarning, match="negative totals"):
+        ets = R("goal_from_forecast")(y, horizon=91, n_sims=300, method="ets")
+    assert ets["baseline_p50"] < 0.85 * actual and ets["warning"]
 
 
 # ---------- Stage 7
@@ -316,3 +336,31 @@ def test_metric_tree_decomposition(R):
     assert out.loc["customers", "contribution"] < 0 < out.loc["order_value", "contribution"]
     with pytest.raises(ValueError):
         R("metric_tree_decomposition")({"a": 0}, {"a": 1})
+
+
+# ---------- added after the Online Retail II case
+
+def test_calendar_adjusted_change(R):
+    idx = pd.date_range("2024-04-01", "2025-04-30", freq="D")
+    daily = pd.Series(100.0, index=idx)
+    daily[pd.to_datetime(["2025-04-10", "2025-04-11"])] = 0.0  # two holidays in the later April
+    out = R("calendar_adjusted_change")(daily, ("2024-04-01", "2024-04-30"), ("2025-04-01", "2025-04-30"))
+    assert out["base_open_days"] == 30 and out["current_open_days"] == 28
+    assert out["per_day_change"] == pytest.approx(0.0)
+    assert out["raw_change"] == pytest.approx(-200 / 3000)
+    assert out["calendar_share"] == pytest.approx(1.0)
+    fixed = R("calendar_adjusted_change")(daily, ("2024-04-01", "2024-04-30"), ("2025-04-01", "2025-04-30"),
+                                          open_days={"base": 30, "current": 30})
+    assert fixed["calendar_share"] == pytest.approx(0.0)
+
+
+def test_new_vs_returning_fixed_lookback(R):
+    rows = [("a", "2024-01-05", 10), ("a", "2024-06-10", 10), ("b", "2024-06-12", 20),
+            ("c", "2023-01-01", 5), ("c", "2024-06-15", 30)]
+    df = pd.DataFrame(rows, columns=["cust", "ts", "rev"])
+    out = R("new_vs_returning")(df, "cust", "ts", "rev", "2024-06-01", "2024-06-30", lookback_days=180)
+    # a was seen in January (within 180 days): returning; b never seen; c last seen 2023: new under this lookback
+    assert out["table"].loc["new", "customers"] == 2 and out["table"].loc["returning", "customers"] == 1
+    assert out["table"].loc["new", "value"] == 50 and out["history_ok"]
+    short_log = df[df["ts"] >= "2024-01-01"]
+    assert not R("new_vs_returning")(short_log, "cust", "ts", "rev", "2024-06-01", "2024-06-30", 365)["history_ok"]

@@ -20,6 +20,10 @@ Inputs: decision contract (Stage 1), event log
 5. Where do users drop out of the main flow?
    Measure: step-to-step conversion in order, within a stated window
    Recipe: funnel_conversion
+5b. How many customers are really new?
+   Measure: new vs returning with one fixed lookback for every period compared
+   Rule: never compare "first ever seen" counts across periods with different history
+   Recipe: new_vs_returning
 6. Do new users come back?
    Measure: classic day 1, 7, 30 retention; monthly cohorts for the long view
    Recipe: retention_curve, cohort_retention
