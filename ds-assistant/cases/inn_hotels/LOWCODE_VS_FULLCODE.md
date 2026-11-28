@@ -92,13 +92,13 @@ Read this carefully:
 | Performance by segment | no | yes (Corporate recall 17%) |
 | Money impact | no | share of canceled revenue flagged |
 
-## What the template does that the full-code flow should borrow
+## Borrowed from the template (now in the full-code notebook)
 
-- **`tail()` next to `head()`.** A cheap check that the file loaded completely.
-- **Counts printed under each stacked bar** (`crosstab` with margins). The full-code bars show `n`, but a table is easier to quote in a deck.
-- **Number of nodes and depth plotted against alpha.** It shows how quickly the tree shrinks, which helps explain the pruning choice.
-- **Testing two thresholds side by side** (ROC and PR). The full-code flow does this too, but the template's table layout is cleaner for a presentation.
-- **Price by special requests.** One extra bivariate view the full-code flow skips.
+- **`tail()` next to `head()`.** A cheap check that the whole file loaded.
+- **Count tables behind the rate charts** (canceled, not canceled, total and rate per level, with an `All` row) for segment, special requests, repeat guests and month.
+- **Price by number of special requests.** Guests who ask for more also pay more (median 95 to 114 euros), so price and requests pull the cancellation odds in opposite directions.
+- **Tree size and depth against alpha.** It shows the pruning take the tree from 3,162 leaves (depth 38) to the chosen 51 (depth 10).
+- **Threshold results side by side,** one column per threshold, for train and test.
 
 ## Bottom line
 
