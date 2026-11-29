@@ -8,7 +8,7 @@ def test_every_recipe_loads(lib):
 
 
 def test_library_covers_every_stage(lib):
-    assert set(lib.playbooks) == set(range(1, 11))
+    assert set(lib.playbooks) == set(range(1, 14))
     for stage in range(2, 11):
         assert lib.by_stage(stage), stage
 

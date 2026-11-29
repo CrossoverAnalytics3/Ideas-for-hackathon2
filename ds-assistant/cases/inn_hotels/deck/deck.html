@@ -94,7 +94,7 @@
           <li>Deposits or non-refundable rates on long-lead, higher-priced bookings (they cancel 98% of the time)</li>
           <li>Free-cancellation windows that shrink as lead time grows</li>
           <li>Flexible terms and perks for repeat and committed guests</li>
-          <li>Use the model's score for reminders and controlled overbooking</li>
+          <li>Use the model's score for reminders, and for cautious overbooking once its counts are checked</li>
         </ul>
       </div>
     </div>
@@ -464,7 +464,7 @@
       <h2>Operations</h2>
       <ul>
         <li><b>Score every new booking</b> with the post-pruned tree; send reminders and ask high-risk guests to re-confirm 30 and 7 days before arrival.</li>
-        <li><b>Controlled overbooking:</b> the expected number of cancellations for a night guides how many extra rooms to sell, starting cautiously.</li>
+        <li><b>Overbook with care:</b> add up cancellation rates (the raw score overstates the count by about 25%), count each group booking as one decision, and plan on the number reached 19 nights in 20. Start small, and pause when a month runs below plan.</li>
         <li><b>Release unconfirmed high-risk rooms early</b> to channels, while there's time to sell them at full price.</li>
       </ul>
     </div>
@@ -492,6 +492,7 @@
         <li><b>Pruning choice.</b> Following the template, the pruning level was chosen by its test-set F1. Choosing it with cross-validation on training data instead gives almost the same test F1 (0.80), so the conclusion holds.</li>
         <li><b>Arrival year</b> is in the models (2018 bookings have +57% odds of cancelling). Future years fall outside the data, so the model should be retrained each year, or the year left out.</li>
         <li><b>Segments.</b> The tree catches 86% of cancellations overall but 59% of Corporate ones; manage Corporate risk through contract terms.</li>
+        <li><b>Overbooking.</b> Bookings don't cancel independently. In a backtest on 550 arrival dates (full-code notebook), a plan built to fall short on 5% of nights fell short on 18%. Counting each group as one decision brought that to 10.5%, and to 5% in steady months. From September 2017 to January 2018 cancellations ran at 18% to 68% of the expected count, which no booking-level score can foresee.</li>
       </ul>
     </div>
   </div>

@@ -23,6 +23,7 @@ Three things live here:
 - **Drivers:** lead time, then special requests, channel (Online) and price. Bookings made 151+ days ahead at over 100 euros cancel 98% of the time (3,055 bookings).
 - **Blind spot:** both models catch only 17% of Corporate cancellations.
 - **Data issues:** 37 arrivals on 29 February 2018, children counts of 9 and 10, 191 Online rooms priced at 0.
+- **Overbooking, checked later:** the first version recommended overbooking by the expected number of cancellations. A backtest on 550 arrival dates showed two problems. The model's score overstates the count by 25% (leaf cancellation rates add up correctly). And bookings don't cancel independently: a plan built to fall short on 5% of nights fell short on 18.4%. Counting each group booking as one decision brought that to 10.5%, and to 4.9% in July to December 2018. From September 2017 to January 2018 whole months ran at 18% to 68% of the expected count. See [`../strategy_review.md`](../strategy_review.md).
 
 ## What it changed in the library
 

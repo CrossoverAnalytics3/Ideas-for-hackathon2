@@ -1,4 +1,4 @@
-# Data science assistant: 100 tested recipes and the playbooks that route to them
+# Data science assistant: 106 tested recipes and the playbooks that route to them
 
 LLMs write analysis code fast, and get the method wrong quietly: a test set used twice, a split that leaks, a p-value with no effect size. This project takes the other route. Each technique is a **recipe card** with tested code, each stage of an analysis is a **playbook** that says which question comes next and which recipe answers it, and the LLM's job shrinks to filling in a recipe's arguments.
 
@@ -6,8 +6,9 @@ LLMs write analysis code fast, and get the method wrong quietly: a test set used
 
 ## What's here
 
-- **100 recipes in two tracks:** modeling (stages 1 to 5: context, EDA, hypothesis tests, build, validate) and product analytics (stages 6 to 9: metrics, experiments, causal inference without an experiment, diagnosing a metric movement).
-- **116 tests.** Every recipe runs on synthetic data with a known answer. The SQL versions of the core product metrics run in SQLite and must match the Python.
+- **106 recipes in two tracks:** modeling (stages 1 to 5: context, EDA, hypothesis tests, build, validate) and product analytics (stages 6 to 9: metrics, experiments, causal inference without an experiment, diagnosing a metric movement).
+- **A judgment track** (stages 10 to 13): audit a claim, frame the problem, read the game, decide and commit. These are the questions around the numbers: is the comparison fair, who reacts to the decision, is expected value even the right guide.
+- **129 tests.** Every recipe runs on synthetic data with a known answer. The SQL versions of the core product metrics run in SQLite and must match the Python.
 - **Two real cases, and each one fixed the library:**
   - [INN Hotels](cases/inn_hotels/README.md) (hotel cancellations, modeling track): found 2 bugs and 9 gaps. The headline finding: 37% of bookings are rooms of group bookings that cancel together, so a random train/test split overstates tree models.
   - [Product case](cases/product_case/README.md) (Online Retail II and Cookie Cats): a goal-setting recipe failed on real seasonal data and was rebuilt; the diagnosis of a 22% revenue drop showed a third of it was the calendar, and an apparent collapse in new customers was an artifact of the log's start date.
@@ -15,8 +16,9 @@ LLMs write analysis code fast, and get the method wrong quietly: a test set used
 ```
 playbooks/   the process: questions in order, the measure, the rule, the gate
 recipes/     one card per technique
-  eda/ tests/ prep/ models/ forecast/ validate/ text/ product/
+  eda/ tests/ prep/ models/ forecast/ validate/ text/ product/ audit/
 cases/       inn_hotels/ and product_case/: full analyses, and the library run on real data
+             strategy_review.md: both cases re-examined through stages 10 to 13
 dsa/         loader, consistency checker, catalog generator, Claude adapter
 tests/       every recipe exercised on data with a known answer
 CATALOG.md   generated index of all recipes, by stage
@@ -51,13 +53,25 @@ print(lib.signature("threshold_from_cost"))
 | 2 EDA | 14 | overview, missing, duplicate groups, balance, domain rules, profiles, target links, correlation, leakage scan, time coverage, cohorts, RFM, tiered fees |
 | 3 Tests | 11 | Welch t, paired t, two-proportion z, chi-square, ANOVA + Tukey, Mann-Whitney, assumptions, bootstrap CI, power, multiple testing, A/B readout with SRM |
 | 4 Build | 36 | splits (plain or grouped), imputing, transforms, encoding, VIF, resampling; OLS, lasso/ridge, logistic odds with p-value elimination and a linearity check, pruned trees with rules, ensembles, tuning, stacking, Poisson, K-means, hierarchical, PCA, isolation forest, Kaplan-Meier, Cox, basket pairs; 3 forecasters; text baseline, LLM extraction, RAG, text-to-SQL |
-| 5 Validate | 18 | metrics, cost or curve-based threshold, value captured, overfit gap, CV stability, business-unit error, calibration, lift and KS, permutation importance, segment fairness, cluster stability, drift (PSI), dummy baselines, locked test eval, money impact, forecast backtest, LLM eval |
-| 6 Product metrics | 5 | DAU/WAU/MAU and stickiness, ordered funnels, day-N retention (all three with SQL), new vs returning with a fixed lookback, goals set against a year-over-year or simulated baseline |
+| 5 Validate | 20 | metrics, cost or curve-based threshold, value captured, overfit gap, CV stability, business-unit error, calibration, lift and KS, permutation importance, segment fairness, cluster stability, drift (PSI), dummy baselines, locked test eval, money impact, forecast backtest, LLM eval; whether expected value is a safe guide (ensemble vs time average), and the spread of a count when outcomes arrive together |
+| 6 Product metrics | 7 | DAU/WAU/MAU and stickiness, ordered funnels, day-N retention (all three with SQL), new vs returning with a fixed lookback, growth accounting (new, retained, resurrected, churned; with SQL), proxy metric validation, goals set against a year-over-year or simulated baseline |
 | 7 Experiments | 8 | power for mean metrics, delta-method ratio metrics, CUPED, sequential boundaries, novelty check, segment effects with an interaction test, cluster-randomized readout, decision scorecard with guardrails |
 | 8 Causal, no experiment | 3 | difference-in-differences with a pre-trend check, synthetic control with placebos, propensity matching with a balance check |
-| 9 Diagnose a movement | 5 | anomaly flag against the same weekday, calendar adjustment, drill-down by segment, mix vs rate decomposition with a Simpson's check, metric tree contributions |
+| 9 Diagnose a movement | 6 | anomaly flag against the same weekday, calendar adjustment, drill-down by segment, mix vs rate decomposition with a Simpson's check, metric tree contributions, response lag between a driver and the metric |
+| 10 Audit a claim | 1 | three layers (data, model, motive) that route to recipes from every other stage; price adjustment for money compared across years |
+| 11 Frame the problem | (questions) | open intake, defined terms, a pre-answer, stocks and flows, extreme cases, three competing explanations before any test |
+| 12 Read the game | (questions) | who reacts and how, metrics that survive becoming goals, test vs full launch, commitments made before the readout |
+| 13 Decide and commit | (questions) | size of the bet, values that don't share a scale, good enough, both framings, a tripwire and a review date |
 
 Stage 1 routes a product question (a metric, a launch, an experiment, a metric that moved) to stages 6 to 9 instead of the modeling track.
+
+### The judgment track
+
+Stages 10 to 13 hold questions more than code. They came from testing the library's own cases against a set of ideas from decision theory and the philosophy of science: ergodicity (Peters), independence errors (the Sally Clark case), falsification (Popper), stocks and flows (Meadows), model construction (Clement), strategic interaction (Dixit and Nalebuff) and the limits of expected-utility reasoning (Schwartz and Schuldenfrei). My route to those ideas was a set of lecture summaries, so each one was checked (against arithmetic, the original source or the case data) before it became a card.
+
+The test changed published work. [`cases/strategy_review.md`](cases/strategy_review.md) has the details: the INN Hotels overbooking recommendation assumed bookings cancel independently and that the model's score adds up to a count, and neither held.
+
+[`ROLE_MAP.md`](ROLE_MAP.md) lines the library up against what a product analytics role asks for: where each ask is covered, the evidence, and what's still missing.
 
 ## Card format
 
