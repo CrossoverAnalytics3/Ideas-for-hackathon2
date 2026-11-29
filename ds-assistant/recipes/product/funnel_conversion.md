@@ -17,7 +17,7 @@ returns: DataFrame with users reaching each step, conversion from the previous s
 prechecks:
   - step names are consistent (one event name per step)
 requires: [pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 A user counts at step k only if they did step k at or after reaching step k-1, so out-of-order events don't inflate later steps. The step with the lowest conversion from the previous step is where to look first; segment splits show whether one platform or channel drives the loss.

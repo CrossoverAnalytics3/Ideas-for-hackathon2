@@ -16,7 +16,7 @@ prechecks:
   - covariates are all pre-choice
   - every important driver of the choice is measured (matching can't fix what it can't see)
 requires: [numpy, pandas, scikit-learn]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Each opted-in user is paired with the most similar non-user by predicted probability of opting in. Check `balance` first: after matching, every covariate's standardized difference should be under 0.1. Then compare `att` with `naive_diff`; the gap is the selection bias the raw comparison carried.

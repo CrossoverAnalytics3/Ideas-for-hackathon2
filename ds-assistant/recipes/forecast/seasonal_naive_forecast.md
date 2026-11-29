@@ -13,7 +13,7 @@ returns: pandas Series of forecasts indexed by future dates
 prechecks:
   - series has no missing periods (time_coverage)
 requires: [numpy, pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 "Same as last season." It's often surprisingly hard to beat. If a fancier model can't beat it in forecast_backtest, ship the baseline.

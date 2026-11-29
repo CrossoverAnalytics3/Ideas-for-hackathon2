@@ -7,18 +7,18 @@
 | Recipe | Question | Use when | Source |
 |---|---|---|---|
 | [`bivariate_vs_target`](recipes/eda/bivariate_vs_target.md) | What moves with the target? | After the target is defined. Gives the candidate hypotheses for Stage 3. | INN Hotels, EasyVisa, FoodHub |
-| [`cohort_retention`](recipes/eda/cohort_retention.md) | Do customers come back? | Transaction or activity data with a customer ID and a date. Subscription, e-commerce, apps. | general practice, not in your 9 projects |
+| [`cohort_retention`](recipes/eda/cohort_retention.md) | Do customers come back? | Transaction or activity data with a customer ID and a date. Subscription, e-commerce, apps. | general practice |
 | [`correlation_matrix`](recipes/eda/correlation_matrix.md) | Which features move together? | Two or more numeric features. Flags redundancy before regression (see vif_loop). | ReCell, Trade&Ahead |
 | [`data_overview`](recipes/eda/data_overview.md) | What is one row? | First look at any new table, before anything else. | all 9 projects |
 | [`domain_rules`](recipes/eda/domain_rules.md) | Any values that can't be real? | Always. Every business table has rules (prices are positive, check-out comes after check-in). | ReCell, INN Hotels, FoodHub |
 | [`duplicate_groups`](recipes/eda/duplicate_groups.md) | Are identical rows really one event? | missing_and_duplicates found many rows identical once the ID is ignored. Typical causes are group bookings, multi-item orders and batch imports. | INN Hotels |
 | [`group_comparison`](recipes/eda/group_comparison.md) | How do groups differ? | Comparing a metric across segments (cuisine, region, channel). Descriptive only; the test lives in Stage 3. | FoodHub, E-news |
-| [`leakage_scan`](recipes/eda/leakage_scan.md) | Is any feature too good to be true? | Binary classification, before any model. Also rerun if a model scores suspiciously well. | general practice, not in your 9 projects |
+| [`leakage_scan`](recipes/eda/leakage_scan.md) | Is any feature too good to be true? | Binary classification, before any model. Also rerun if a model scores suspiciously well. | general practice |
 | [`missing_and_duplicates`](recipes/eda/missing_and_duplicates.md) | Anything missing or duplicated? | Every dataset, right after data_overview. | FoodHub, ReCell, EasyVisa |
-| [`rfm_segments`](recipes/eda/rfm_segments.md) | Who are the best and the slipping customers? | Transaction data with customer, date and amount. A fast rules-based segmentation before clustering. | general practice, not in your 9 projects |
+| [`rfm_segments`](recipes/eda/rfm_segments.md) | Who are the best and the slipping customers? | Transaction data with customer, date and amount. A fast rules-based segmentation before clustering. | general practice |
 | [`target_balance`](recipes/eda/target_balance.md) | How is the target split? | Classification target (binary or multiclass). | INN Hotels, EasyVisa, ReneWind |
 | [`tiered_business_metric`](recipes/eda/tiered_business_metric.md) | Compute a tiered fee or commission | The business question needs a derived amount with tiers (FoodHub's commission, shipping bands, discount tiers). | FoodHub |
-| [`time_coverage`](recipes/eda/time_coverage.md) | Does the data cover time evenly? | Any table with a date column, and always before forecasting or a time-based split. | general practice, not in your 9 projects |
+| [`time_coverage`](recipes/eda/time_coverage.md) | Does the data cover time evenly? | Any table with a date column, and always before forecasting or a time-based split. | general practice |
 | [`univariate_profile`](recipes/eda/univariate_profile.md) | What shape is each variable? | Every numeric column. | FoodHub, ReCell, EasyVisa |
 
 ## Stage 3: Hypothesis tests
@@ -30,10 +30,10 @@
 | [`bootstrap_ci`](recipes/tests/bootstrap_ci.md) | How uncertain is this number? | Any statistic without a textbook formula (median, ratio, a difference in medians, revenue per user), or to check a formula's CI. | E-news |
 | [`chi_square_independence`](recipes/tests/chi_square_independence.md) | Are two categorical variables related? | Two categorical columns (language preference vs converted, region vs plan). | E-news |
 | [`mann_whitney`](recipes/tests/mann_whitney.md) | Do two groups differ when the data is skewed? | Two independent groups, small and skewed, or ordinal data (ratings 1 to 5). | E-news |
-| [`multiple_testing_correction`](recipes/tests/multiple_testing_correction.md) | We ran many tests. Which survive? | More than one hypothesis tested on the same data (several metrics, segments or variants). | general practice, not in your 9 projects |
+| [`multiple_testing_correction`](recipes/tests/multiple_testing_correction.md) | We ran many tests. Which survive? | More than one hypothesis tested on the same data (several metrics, segments or variants). | general practice |
 | [`one_way_anova`](recipes/tests/one_way_anova.md) | Do three or more groups differ in their average? | Numeric metric across 3+ independent groups (time on page by language, spend by region). | E-news |
-| [`paired_t_test`](recipes/tests/paired_t_test.md) | Did the same units change, before vs after? | Same customers, stores or machines measured twice (before and after a change). | general practice, not in your 9 projects |
-| [`power_sample_size`](recipes/tests/power_sample_size.md) | How many users does the test need? | Before launching an A/B test, or to check whether a finished test could have found the effect. | general practice, not in your 9 projects |
+| [`paired_t_test`](recipes/tests/paired_t_test.md) | Did the same units change, before vs after? | Same customers, stores or machines measured twice (before and after a change). | general practice |
+| [`power_sample_size`](recipes/tests/power_sample_size.md) | How many users does the test need? | Before launching an A/B test, or to check whether a finished test could have found the effect. | general practice |
 | [`two_proportion_z_test`](recipes/tests/two_proportion_z_test.md) | Do two groups differ in a rate? | Yes/no outcome, two independent groups (conversion, churn, cancellation rate). | E-news |
 | [`welch_t_test`](recipes/tests/welch_t_test.md) | Do two groups differ in their average? | Numeric metric, two independent groups (A/B page time, treated vs control spend). Welch is the default because it doesn't assume equal variances. | E-news |
 
@@ -41,12 +41,12 @@
 
 | Recipe | Question | Use when | Source |
 |---|---|---|---|
-| [`arima_forecast`](recipes/forecast/arima_forecast.md) | SARIMA forecast with prediction intervals | A single series where you need prediction intervals, or there's autocorrelation smoothing misses. Also takes external drivers (price, promos) through exog. | general practice, not in your 9 projects |
-| [`exponential_smoothing_forecast`](recipes/forecast/exponential_smoothing_forecast.md) | Holt-Winters forecast with trend and season | A single series with a level, maybe a trend, maybe a season (monthly sales, weekly tickets). | general practice, not in your 9 projects |
-| [`seasonal_naive_forecast`](recipes/forecast/seasonal_naive_forecast.md) | The forecast every model must beat | Every forecasting task, first. It's the baseline. | general practice, not in your 9 projects |
-| [`anomaly_detection`](recipes/models/anomaly_detection.md) | Flag unusual rows with an isolation forest | Few or no labels for the rare event (fraud, faulty sensor, odd expense claims). Ranks rows for human review. | general practice, not in your 9 projects |
+| [`arima_forecast`](recipes/forecast/arima_forecast.md) | SARIMA forecast with prediction intervals | A single series where you need prediction intervals, or there's autocorrelation smoothing misses. Also takes external drivers (price, promos) through exog. | general practice |
+| [`exponential_smoothing_forecast`](recipes/forecast/exponential_smoothing_forecast.md) | Holt-Winters forecast with trend and season | A single series with a level, maybe a trend, maybe a season (monthly sales, weekly tickets). | general practice |
+| [`seasonal_naive_forecast`](recipes/forecast/seasonal_naive_forecast.md) | The forecast every model must beat | Every forecasting task, first. It's the baseline. | general practice |
+| [`anomaly_detection`](recipes/models/anomaly_detection.md) | Flag unusual rows with an isolation forest | Few or no labels for the rare event (fraud, faulty sensor, odd expense claims). Ranks rows for human review. | general practice |
 | [`cluster_profiles`](recipes/models/cluster_profiles.md) | Describe each cluster in plain words | After any clustering, before anyone sees the segments. | Trade&Ahead |
-| [`cox_ph`](recipes/models/cox_ph.md) | What drives time to churn? | Time-to-event data and the business wants drivers ("monthly contract customers churn 2x faster"). | general practice, not in your 9 projects |
+| [`cox_ph`](recipes/models/cox_ph.md) | What drives time to churn? | Time-to-event data and the business wants drivers ("monthly contract customers churn 2x faster"). | general practice |
 | [`decision_tree_pruned`](recipes/models/decision_tree_pruned.md) | A decision tree, pre-pruned and post-pruned | Classification where the business wants readable rules ("lead time over 150 days and no special requests -> likely cancel"). | INN Hotels |
 | [`hierarchical_clustering`](recipes/models/hierarchical_clustering.md) | Hierarchical clustering with cophenetic correlation | Segmenting a few thousand rows or fewer, when you want to see the nested structure, or as a check on K-means. | Trade&Ahead |
 | [`hyperparameter_search`](recipes/models/hyperparameter_search.md) | Tune a model with cross-validated search | After tree_ensembles_compare picks 1 to 3 candidates. | EasyVisa, ReneWind |
@@ -55,12 +55,12 @@
 | [`logistic_regression_odds`](recipes/models/logistic_regression_odds.md) | Logistic regression with odds ratios | Yes/no target and the business wants the drivers explained (what raises cancellation odds), not only a score. | INN Hotels |
 | [`logit_linearity_check`](recipes/models/logit_linearity_check.md) | Is one coefficient enough for this feature? | Before trusting a logistic regression coefficient on a continuous feature (lead time, price, age). | INN Hotels |
 | [`logit_pvalue_elimination`](recipes/models/logit_pvalue_elimination.md) | Logistic regression that converges, with only features that matter | Before logistic_regression_odds, whenever the encoded features include rare categories or the first fit doesn't converge. | INN Hotels |
-| [`market_basket_pairs`](recipes/models/market_basket_pairs.md) | Which products sell together? | Order lines (order ID, item) and the question is cross-sell, bundles or shelf placement. | general practice, not in your 9 projects |
+| [`market_basket_pairs`](recipes/models/market_basket_pairs.md) | Which products sell together? | Order lines (order ID, item) and the question is cross-sell, bundles or shelf placement. | general practice |
 | [`pca_reduce`](recipes/models/pca_reduce.md) | Compress correlated features with PCA | Many correlated numeric features (sensor readings, financial ratios) before clustering or plotting, or to see the main axes of variation. | Trade&Ahead, ReneWind |
-| [`poisson_regression`](recipes/models/poisson_regression.md) | Model a count (claims, orders, tickets) | Target is a non-negative count per unit, possibly over different exposure (policies held for different months). | general practice, not in your 9 projects |
-| [`regularized_regression`](recipes/models/regularized_regression.md) | Linear regression that resists overfitting | Many features relative to rows, correlated features, or you want automatic feature selection (lasso). | general practice, not in your 9 projects |
+| [`poisson_regression`](recipes/models/poisson_regression.md) | Model a count (claims, orders, tickets) | Target is a non-negative count per unit, possibly over different exposure (policies held for different months). | general practice |
+| [`regularized_regression`](recipes/models/regularized_regression.md) | Linear regression that resists overfitting | Many features relative to rows, correlated features, or you want automatic feature selection (lasso). | general practice |
 | [`stacking_ensemble`](recipes/models/stacking_ensemble.md) | Stack tuned models into one | Two or more tuned models with similar scores that make different mistakes. | ReneWind |
-| [`survival_curves`](recipes/models/survival_curves.md) | How long until churn (or failure)? | Time-to-event data where some units haven't had the event yet (active customers, running machines). | general practice, not in your 9 projects |
+| [`survival_curves`](recipes/models/survival_curves.md) | How long until churn (or failure)? | Time-to-event data where some units haven't had the event yet (active customers, running machines). | general practice |
 | [`tree_ensembles_compare`](recipes/models/tree_ensembles_compare.md) | Compare bagging, random forest and boosting | Prediction accuracy matters more than a readable formula (visa approval, turbine failure, demand). | EasyVisa, ReneWind |
 | [`build_preprocessor`](recipes/prep/build_preprocessor.md) | Impute, encode and scale inside one pipeline | Every sklearn model. Putting prep inside the pipeline means cross-validation refits it on each fold, so nothing leaks. | INN Hotels, EasyVisa, ReneWind |
 | [`date_features`](recipes/prep/date_features.md) | Turn dates into usable features | A date column feeds a model (booking date, signup date). | INN Hotels |
@@ -70,8 +70,8 @@
 | [`outlier_capping`](recipes/prep/outlier_capping.md) | Cap extreme values with fences learned on train | Outliers are real but would dominate a linear model, and the business agrees capping is acceptable. | ReCell, EasyVisa |
 | [`resample_in_pipeline`](recipes/prep/resample_in_pipeline.md) | Handle class imbalance without leaking | target_balance flagged imbalance and class_weight alone isn't enough. | EasyVisa, ReneWind |
 | [`stratified_split`](recipes/prep/stratified_split.md) | Split into train, validation and test | Any supervised model on data without a time order. Run this before any fitting, imputing or scaling. | INN Hotels, EasyVisa, ReneWind |
-| [`target_encode`](recipes/prep/target_encode.md) | Encode a category with hundreds of levels | A categorical column has too many levels for one-hot (zip code, product ID, employer). | general practice, not in your 9 projects |
-| [`time_based_split`](recipes/prep/time_based_split.md) | Split by time, not at random | The model will predict the future (demand, churn next month, failures next week), or rows are ordered in time. | general practice, not in your 9 projects |
+| [`target_encode`](recipes/prep/target_encode.md) | Encode a category with hundreds of levels | A categorical column has too many levels for one-hot (zip code, product ID, employer). | general practice |
+| [`time_based_split`](recipes/prep/time_based_split.md) | Split by time, not at random | The model will predict the future (demand, churn next month, failures next week), or rows are ordered in time. | general practice |
 | [`vif_loop`](recipes/prep/vif_loop.md) | Drop features until none is redundant | Linear or logistic regression where you'll interpret coefficients. | ReCell, INN Hotels |
 | [`llm_json_extraction`](recipes/text/llm_json_extraction.md) | Extract structured fields from text with an LLM | Free text has to become columns (ticket -> product, severity, refund_requested) and the fields need judgment a keyword model can't give. | support tickets project, LangChain project |
 | [`rag_qa`](recipes/text/rag_qa.md) | Answer questions from your own documents, with citations | People ask questions whose answers live in policies, manuals or past tickets, and every answer must point to its source. | LangChain project |
@@ -82,21 +82,21 @@
 
 | Recipe | Question | Use when | Source |
 |---|---|---|---|
-| [`forecast_backtest`](recipes/forecast/forecast_backtest.md) | Backtest a forecast on rolling origins | Choosing between forecast methods, and reporting expected error. Required before any forecast goes to the business. | general practice, not in your 9 projects |
+| [`forecast_backtest`](recipes/forecast/forecast_backtest.md) | Backtest a forecast on rolling origins | Choosing between forecast methods, and reporting expected error. Required before any forecast goes to the business. | general practice |
 | [`llm_eval_harness`](recipes/text/llm_eval_harness.md) | Score LLM output against labeled examples | Any LLM extraction or classification step, before launch and after every prompt or model change. | support tickets project |
-| [`baseline_comparison`](recipes/validate/baseline_comparison.md) | Does the model beat a dumb rule? | Every model, before anyone sees its score. | general practice, not in your 9 projects |
+| [`baseline_comparison`](recipes/validate/baseline_comparison.md) | Does the model beat a dumb rule? | Every model, before anyone sees its score. | general practice |
 | [`business_impact`](recipes/validate/business_impact.md) | What is the model worth in money? | Final translation of any yes/no model for the decision-maker. | ReneWind, INN Hotels |
-| [`calibration_check`](recipes/validate/calibration_check.md) | Do the probabilities mean what they say? | The probability itself drives a decision or a forecast (expected losses, capacity planning, pricing), not only a ranking. | general practice, not in your 9 projects |
+| [`calibration_check`](recipes/validate/calibration_check.md) | Do the probabilities mean what they say? | The probability itself drives a decision or a forecast (expected losses, capacity planning, pricing), not only a ranking. | general practice |
 | [`classification_metrics`](recipes/validate/classification_metrics.md) | Confusion matrix and the metrics that come from it | Any binary classifier, on validation data. | INN Hotels, EasyVisa, ReneWind |
 | [`cluster_stability`](recipes/validate/cluster_stability.md) | Would the segments survive new data? | After K-means, before segments go into a CRM or a strategy deck. | Trade&Ahead |
 | [`cross_validation_stability`](recipes/validate/cross_validation_stability.md) | Is the score stable or a lucky split? | Before trusting any single validation score, and always on small data. | EasyVisa, ReneWind |
-| [`drift_psi`](recipes/validate/drift_psi.md) | Has the incoming data shifted? | Before scoring a new batch with a trained model, and on a schedule after launch. | general practice, not in your 9 projects |
+| [`drift_psi`](recipes/validate/drift_psi.md) | Has the incoming data shifted? | Before scoring a new batch with a trained model, and on a schedule after launch. | general practice |
 | [`feature_importance`](recipes/validate/feature_importance.md) | Which features does the model actually rely on? | Any model, to explain it and to catch leakage or nonsense drivers. | INN Hotels, EasyVisa, ReneWind |
 | [`holdout_final_eval`](recipes/validate/holdout_final_eval.md) | Open the test set once | Exactly once, after the model, features and threshold are all frozen. | INN Hotels |
-| [`lift_gains`](recipes/validate/lift_gains.md) | How much better than random is targeting? | The model ranks customers or cases for limited action (call the top 10%, inspect the riskiest 500). | general practice, not in your 9 projects |
+| [`lift_gains`](recipes/validate/lift_gains.md) | How much better than random is targeting? | The model ranks customers or cases for limited action (call the top 10%, inspect the riskiest 500). | general practice |
 | [`overfit_gap`](recipes/validate/overfit_gap.md) | Is the model memorizing? | Every fitted model, before it's compared or shipped. | INN Hotels, EasyVisa, ReneWind |
 | [`regression_error_business`](recipes/validate/regression_error_business.md) | Regression error in business units | Any numeric prediction (price, demand, spend), on validation data. | ReCell |
-| [`segment_performance`](recipes/validate/segment_performance.md) | Does the model work equally well for every group? | Before shipping any model that treats people or regions differently. Also the basic fairness check. | general practice, not in your 9 projects |
+| [`segment_performance`](recipes/validate/segment_performance.md) | Does the model work equally well for every group? | Before shipping any model that treats people or regions differently. Also the basic fairness check. | general practice |
 | [`threshold_from_cost`](recipes/validate/threshold_from_cost.md) | Pick the threshold from business costs | Yes/no prediction, and Stage 1 gave a cost for a miss and a cost for a false alarm. | ReneWind, INN Hotels |
 | [`threshold_from_curves`](recipes/validate/threshold_from_curves.md) | Pick a threshold when nobody has given you costs | Yes/no model and the business hasn't put a price on misses and false alarms (yet). If it has, use threshold_from_cost. | INN Hotels |
 | [`value_capture`](recipes/validate/value_capture.md) | How much of the money at stake does the model catch? | Each row carries a value (booking revenue, order size, loan amount) and the costs of errors aren't agreed yet. Translates a classifier into money without assuming costs. | INN Hotels |
@@ -105,39 +105,39 @@
 
 | Recipe | Question | Use when | Source |
 |---|---|---|---|
-| [`engagement_metrics`](recipes/product/engagement_metrics.md) | How many people use the product, and how often? | Any product with an activity log (logins, sessions, orders). The first numbers a product team asks for. | general practice, not in your 9 projects |
-| [`funnel_conversion`](recipes/product/funnel_conversion.md) | Where do users drop out of a flow? | A flow with ordered steps (view -> cart -> checkout -> purchase, or signup -> onboarding -> first post). | general practice, not in your 9 projects |
-| [`goal_from_forecast`](recipes/product/goal_from_forecast.md) | What goal should we set for next quarter? | Setting a target for a product metric. A goal means something only next to what would happen without the team's work. | general practice, not in your 9 projects |
+| [`engagement_metrics`](recipes/product/engagement_metrics.md) | How many people use the product, and how often? | Any product with an activity log (logins, sessions, orders). The first numbers a product team asks for. | general practice |
+| [`funnel_conversion`](recipes/product/funnel_conversion.md) | Where do users drop out of a flow? | A flow with ordered steps (view -> cart -> checkout -> purchase, or signup -> onboarding -> first post). | general practice |
+| [`goal_from_forecast`](recipes/product/goal_from_forecast.md) | What goal should we set for next quarter? | Setting a target for a product metric. A goal means something only next to what would happen without the team's work. | general practice |
 | [`new_vs_returning`](recipes/product/new_vs_returning.md) | How many customers are really new? | Reporting new vs returning customers or users, especially when comparing periods with different amounts of history behind them. | Online Retail II product case |
-| [`retention_curve`](recipes/product/retention_curve.md) | How many users come back after day N? | Any product where coming back matters (apps, games, subscriptions). Day 1, 7 and 30 retention are standard checkpoints. | general practice, not in your 9 projects |
+| [`retention_curve`](recipes/product/retention_curve.md) | How many users come back after day N? | Any product where coming back matters (apps, games, subscriptions). Day 1, 7 and 30 retention are standard checkpoints. | general practice |
 
 ## Stage 7: Experiments at scale
 
 | Recipe | Question | Use when | Source |
 |---|---|---|---|
-| [`cluster_randomized_readout`](recipes/product/cluster_randomized_readout.md) | Read out a test randomized by group (cities, schools, friend clusters) | Users affect each other (marketplaces, social features, messaging), so whole clusters were randomized, or a test was randomized by region. | general practice, not in your 9 projects |
-| [`cuped_adjustment`](recipes/product/cuped_adjustment.md) | Cut the noise in a test with pre-experiment data (CUPED) | A test on a mean metric where each user's value before the test is known (last month's spend, sessions or minutes). | general practice, not in your 9 projects |
-| [`experiment_scorecard`](recipes/product/experiment_scorecard.md) | One decision table for an experiment | The final readout of any A/B test with a primary metric and guardrails. This is the slide the decision gets made from. | general practice, not in your 9 projects |
-| [`heterogeneous_effects`](recipes/product/heterogeneous_effects.md) | Does the effect differ across segments? | After the overall readout, to check whether a segment (country, platform, new vs existing users) gains or loses. | general practice, not in your 9 projects |
-| [`novelty_check`](recipes/product/novelty_check.md) | Is the effect wearing off? | A visible change (new layout, new feature) where users may react to newness at first. Run before calling a test. | general practice, not in your 9 projects |
-| [`power_continuous`](recipes/product/power_continuous.md) | How big an effect can this test detect on an average metric? | Planning a test on a mean metric (revenue per user, sessions, time spent). For conversion rates, use power_sample_size. | general practice, not in your 9 projects |
-| [`ratio_metric_delta`](recipes/product/ratio_metric_delta.md) | Compare a ratio metric (clicks per session, revenue per order) correctly | The metric is a ratio of two sums and users are randomized (click-through rate across sessions, average order value across orders). | general practice, not in your 9 projects |
-| [`sequential_boundaries`](recipes/product/sequential_boundaries.md) | Can we look at results before the test ends? | Stakeholders want to check a running test, or stop early for a big win or a harmful effect. | general practice, not in your 9 projects |
+| [`cluster_randomized_readout`](recipes/product/cluster_randomized_readout.md) | Read out a test randomized by group (cities, schools, friend clusters) | Users affect each other (marketplaces, social features, messaging), so whole clusters were randomized, or a test was randomized by region. | general practice |
+| [`cuped_adjustment`](recipes/product/cuped_adjustment.md) | Cut the noise in a test with pre-experiment data (CUPED) | A test on a mean metric where each user's value before the test is known (last month's spend, sessions or minutes). | general practice |
+| [`experiment_scorecard`](recipes/product/experiment_scorecard.md) | One decision table for an experiment | The final readout of any A/B test with a primary metric and guardrails. This is the slide the decision gets made from. | general practice |
+| [`heterogeneous_effects`](recipes/product/heterogeneous_effects.md) | Does the effect differ across segments? | After the overall readout, to check whether a segment (country, platform, new vs existing users) gains or loses. | general practice |
+| [`novelty_check`](recipes/product/novelty_check.md) | Is the effect wearing off? | A visible change (new layout, new feature) where users may react to newness at first. Run before calling a test. | general practice |
+| [`power_continuous`](recipes/product/power_continuous.md) | How big an effect can this test detect on an average metric? | Planning a test on a mean metric (revenue per user, sessions, time spent). For conversion rates, use power_sample_size. | general practice |
+| [`ratio_metric_delta`](recipes/product/ratio_metric_delta.md) | Compare a ratio metric (clicks per session, revenue per order) correctly | The metric is a ratio of two sums and users are randomized (click-through rate across sessions, average order value across orders). | general practice |
+| [`sequential_boundaries`](recipes/product/sequential_boundaries.md) | Can we look at results before the test ends? | Stakeholders want to check a running test, or stop early for a big win or a harmful effect. | general practice |
 
 ## Stage 8: Causal inference without an experiment
 
 | Recipe | Question | Use when | Source |
 |---|---|---|---|
-| [`diff_in_diff`](recipes/product/diff_in_diff.md) | Measure a launch that wasn't A/B tested (difference-in-differences) | A change reached some units (countries, stores, user groups) and not others, at a known time, and an experiment wasn't possible. | general practice, not in your 9 projects |
-| [`propensity_matching`](recipes/product/propensity_matching.md) | Compare users who opted in with similar users who didn't | Users chose a feature themselves (joined a program, turned on a setting) and you want its effect. Choosers differ from non-choosers, so a raw comparison is biased. | general practice, not in your 9 projects |
-| [`synthetic_control`](recipes/product/synthetic_control.md) | Measure a change to one market with a synthetic twin | One unit got a change (a country, a city, one app) and several comparable units didn't. Difference-in-differences needs a group of treated units; this works with one. | general practice, not in your 9 projects |
+| [`diff_in_diff`](recipes/product/diff_in_diff.md) | Measure a launch that wasn't A/B tested (difference-in-differences) | A change reached some units (countries, stores, user groups) and not others, at a known time, and an experiment wasn't possible. | general practice |
+| [`propensity_matching`](recipes/product/propensity_matching.md) | Compare users who opted in with similar users who didn't | Users chose a feature themselves (joined a program, turned on a setting) and you want its effect. Choosers differ from non-choosers, so a raw comparison is biased. | general practice |
+| [`synthetic_control`](recipes/product/synthetic_control.md) | Measure a change to one market with a synthetic twin | One unit got a change (a country, a city, one app) and several comparable units didn't. Difference-in-differences needs a group of treated units; this works with one. | general practice |
 
 ## Stage 9: Diagnose a metric movement
 
 | Recipe | Question | Use when | Source |
 |---|---|---|---|
-| [`calendar_adjusted_change`](recipes/product/calendar_adjusted_change.md) | How much of the change is just the calendar? | Comparing two periods (this April vs last April, this week vs last) when holidays, closures or weekday counts differ between them. | general practice, not in your 9 projects |
-| [`metric_anomaly_flag`](recipes/product/metric_anomaly_flag.md) | Is today's number actually unusual? | A metric moved and someone asks whether it's real. Also for daily monitoring of key metrics. | general practice, not in your 9 projects |
-| [`metric_drop_drilldown`](recipes/product/metric_drop_drilldown.md) | Which segments explain the change? | An additive metric (revenue, active users, orders) changed between two periods and you need to know where. | general practice, not in your 9 projects |
-| [`metric_tree_decomposition`](recipes/product/metric_tree_decomposition.md) | Which input metric drove the change in the top-line number? | A top-line metric is a product of inputs (revenue = active customers x orders per customer x average order value) and it moved. | general practice, not in your 9 projects |
-| [`mix_rate_decomposition`](recipes/product/mix_rate_decomposition.md) | Did the rate change, or did the mix of users change? | A rate metric (conversion, retention, average order value) moved and the segment mix may have shifted (more mobile traffic, more new users). | general practice, not in your 9 projects |
+| [`calendar_adjusted_change`](recipes/product/calendar_adjusted_change.md) | How much of the change is just the calendar? | Comparing two periods (this April vs last April, this week vs last) when holidays, closures or weekday counts differ between them. | general practice |
+| [`metric_anomaly_flag`](recipes/product/metric_anomaly_flag.md) | Is today's number actually unusual? | A metric moved and someone asks whether it's real. Also for daily monitoring of key metrics. | general practice |
+| [`metric_drop_drilldown`](recipes/product/metric_drop_drilldown.md) | Which segments explain the change? | An additive metric (revenue, active users, orders) changed between two periods and you need to know where. | general practice |
+| [`metric_tree_decomposition`](recipes/product/metric_tree_decomposition.md) | Which input metric drove the change in the top-line number? | A top-line metric is a product of inputs (revenue = active customers x orders per customer x average order value) and it moved. | general practice |
+| [`mix_rate_decomposition`](recipes/product/mix_rate_decomposition.md) | Did the rate change, or did the mix of users change? | A rate metric (conversion, retention, average order value) moved and the segment mix may have shifted (more mobile traffic, more new users). | general practice |

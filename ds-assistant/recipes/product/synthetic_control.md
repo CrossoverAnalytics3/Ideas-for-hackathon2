@@ -14,7 +14,7 @@ prechecks:
   - several donors unaffected by the change
   - a long enough pre-period for the twin to learn the treated unit's pattern
 requires: [numpy, pandas, scipy]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 The synthetic twin is a weighted average of untreated units (weights are non-negative and sum to 1) chosen to match the treated unit before the change. After the change, the gap between the two is the effect. A good twin has a small `pre_rmspe`; if it can't match the past, don't trust the gap.

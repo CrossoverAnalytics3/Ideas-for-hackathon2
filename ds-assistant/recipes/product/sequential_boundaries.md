@@ -15,7 +15,7 @@ returns: dict with boundaries (z bar per look), nominal_p per look, naive_alpha 
 prechecks:
   - looks planned in advance, at the stated information fractions
 requires: [numpy, scipy]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Checking a test 5 times at the usual 1.96 bar raises the false-positive rate from 5% to around 14%. Group-sequential bars fix that: O'Brien-Fleming demands overwhelming evidence early (z above 4 at the first of 5 looks) and lands near 2.04 at the end, so a test that runs its course loses almost no power. Pocock uses one bar (about 2.41 for 5 looks), which stops more easily early but costs more at the end.

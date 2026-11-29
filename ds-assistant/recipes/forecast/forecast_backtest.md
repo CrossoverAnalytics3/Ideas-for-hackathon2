@@ -15,7 +15,7 @@ returns: dict with folds (per-fold errors), mae, rmse, mape (zeros skipped), mas
 prechecks:
   - forecast_fn only sees data before each origin
 requires: [numpy, pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Each fold trains on everything before an origin and forecasts the next `horizon` periods. MASE below 1 beats the seasonal naive baseline; above 1 loses to it. MAPE is easy to say but explodes near zero, so lead with MAE in business units.

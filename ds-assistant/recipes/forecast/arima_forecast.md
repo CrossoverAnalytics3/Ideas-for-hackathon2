@@ -16,7 +16,7 @@ prechecks:
   - no missing periods
   - pick d from adf_p (a large p means the raw series isn't stationary, so d=1 is a reasonable start)
 requires: [pandas, statsmodels]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 The interval is the useful part: plan stock to the upper bound, cash to the lower. Intervals assume the future behaves like the past, so they're too narrow when the business is changing.

@@ -16,7 +16,7 @@ returns: DataFrame, one row per customer, with recency_days, frequency, monetary
 prechecks:
   - returns and refunds handled (negative amounts) before scoring
 requires: [pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 High scores are good on all three (R is flipped so recent buyers score high). "555" is your best group; high F and M with low R is the slipping-loyal group worth a win-back offer.

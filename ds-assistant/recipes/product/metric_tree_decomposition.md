@@ -12,7 +12,7 @@ returns: DataFrame per factor with base, current, change %, contribution (in top
 prechecks:
   - the product of the factors equals the top-line metric in both periods
 requires: [numpy, pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Each factor's contribution is its share of the change in log terms, scaled to the top-line change, so the contributions add up exactly with no leftover term and no dependence on the order of the factors. Writing the metric as a tree is itself the useful step: it turns "revenue is down" into "fewer customers came back" or "they bought less per order", which point at different teams.

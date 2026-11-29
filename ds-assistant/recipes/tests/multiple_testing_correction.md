@@ -13,7 +13,7 @@ returns: DataFrame with p_value, p_adjusted, reject per hypothesis
 prechecks:
   - include every test you ran, not only the interesting ones
 requires: [pandas, statsmodels]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 With 20 tests at 0.05, you expect about 1 false positive by chance. Holm is strict and right when one false claim is costly. Benjamini-Hochberg (fdr_bh) suits screening many segments where a few false leads are acceptable.

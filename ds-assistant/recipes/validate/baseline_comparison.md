@@ -17,7 +17,7 @@ returns: DataFrame with the validation score for the model and each dummy baseli
 prechecks:
   - same scorer as model selection
 requires: [pandas, scikit-learn]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Classification baselines: always predict the majority class, and guess at the class rates. Regression: predict the train mean or median. A model that barely beats these isn't worth deploying. Also compare against the business's current rule if there is one (from the case file).

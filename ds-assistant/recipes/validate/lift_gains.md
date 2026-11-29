@@ -13,7 +13,7 @@ returns: dict with table (per bin, count, positives, rate, lift, cumulative capt
 prechecks:
   - scores come from validation data
 requires: [numpy, pandas, scipy]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Bin 1 is the highest-scored 10%. Lift 3.0 there means it holds 3x the positives that random picking would. Cumulative capture answers the planning question: "if we act on the top 20%, we reach {x}% of all positives."

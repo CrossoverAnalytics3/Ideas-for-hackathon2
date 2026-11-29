@@ -15,7 +15,7 @@ returns: DataFrame per N with eligible users, retained users, rate and a 95% Wil
 prechecks:
   - the log covers each user from their true first day (users first seen on the log's first day may be older users)
 requires: [numpy, pandas, scipy]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Only users whose day N has already happened count in the denominator (`eligible`), so recent sign-ups don't drag the rate down. Classic retention is the strict, standard definition; unbounded is always higher and answers "did they ever come back after N days".

@@ -14,7 +14,7 @@ returns: dict with brier, brier_baseline (always predicting the base rate), ece,
 prechecks:
   - probabilities come from validation data
 requires: [numpy, pandas, scikit-learn]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 In a well-calibrated model, rows given 30% have the event about 30% of the time. Boosted trees, SMOTE and class weights usually break calibration even when ranking is good. Fix with `sklearn.calibration.CalibratedClassifierCV` fit on train folds, then recheck here.

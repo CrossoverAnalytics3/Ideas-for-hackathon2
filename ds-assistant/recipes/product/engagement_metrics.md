@@ -13,7 +13,7 @@ returns: DataFrame indexed by calendar day with dau, wau (7-day), mau (28-day) a
 prechecks:
   - bots, test accounts and internal users removed (they inflate every number here)
 requires: [numpy, pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 DAU, WAU and MAU count distinct users active on the day, in the last 7 days and in the last 28 days. Stickiness (DAU / MAU) is the share of the month's users who show up on a typical day: around 0.5 means a daily habit, while low single digits fits a product people visit occasionally (shopping, travel). Compare a product with itself over time, not with a different kind of product.

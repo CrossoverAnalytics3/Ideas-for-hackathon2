@@ -17,7 +17,7 @@ prechecks:
   - assignment was by cluster; users in a cluster all share one arm
   - at least about 20 to 30 clusters per arm (cluster-robust errors are unreliable with fewer)
 requires: [numpy, pandas, statsmodels]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Users in the same cluster resemble each other (ICC above 0), so 10,000 users in 40 clusters carry far less information than 10,000 independent users. The design effect, 1 + (average cluster size - 1) x ICC, says how much the variance is inflated. `se_cluster` accounts for it; `se_naive` doesn't, and a result that's significant only with the naive error is not significant.

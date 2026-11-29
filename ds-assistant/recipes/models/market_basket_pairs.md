@@ -15,7 +15,7 @@ returns: DataFrame of rules (antecedent, consequent, support, confidence, lift) 
 prechecks:
   - items are at the level the business acts on (category, not SKU, if SKUs are sparse)
 requires: [pandas, numpy]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Confidence: of orders with A, the share that also have B. Lift: how much more often A and B appear together than chance; 1 is independence, 2 is twice as often. High-confidence rules into a best-seller (milk) are usually low lift and useless; sort by lift and check support so the pair is common enough to matter.

@@ -14,7 +14,7 @@ returns: dict with totals, open days, per-day values, raw_change, per_day_change
 prechecks:
   - closed days are present as 0, not missing
 requires: [pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 If the later period had fewer open days, part of its drop is the calendar, not the business. The recipe rescales the later period to the earlier period's open-day count: `calendar_effect` is how much revenue that recovers, and `per_day_change` is what's left to explain. Easter, national holidays and month-end weekdays are the usual causes.

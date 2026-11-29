@@ -15,7 +15,7 @@ returns: dict with model (scaler + estimator pipeline), alpha (chosen penalty), 
 prechecks:
   - features encoded; the pipeline scales them itself
 requires: [numpy, pandas, scikit-learn]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Coefficients are per standard deviation of each feature (the pipeline standardizes), so their sizes are comparable. Treat lasso's nonzero features as a shortlist. A zero can still hide a feature that matters, because with correlated features it picks one somewhat arbitrarily.

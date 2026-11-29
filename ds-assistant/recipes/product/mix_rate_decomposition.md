@@ -17,7 +17,7 @@ returns: dict with rate_base, rate_current, total_change, mix_effect, rate_effec
 prechecks:
   - segments are the same in both periods
 requires: [numpy, pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 The overall rate is a weighted average of segment rates. Its change splits exactly into:

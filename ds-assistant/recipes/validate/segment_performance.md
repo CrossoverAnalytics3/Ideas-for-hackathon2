@@ -16,7 +16,7 @@ returns: DataFrame with n, metric, gap_vs_overall, flagged per segment, plus the
 prechecks:
   - predictions use the final threshold
 requires: [numpy, pandas, scikit-learn]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 A model with 80% recall overall can have 50% recall for one region. Flagged segments need a decision: more data for them, a separate threshold, or a documented limitation. For decisions about people (credit, hiring, pricing), check the rules that apply to you before choosing per-group thresholds.

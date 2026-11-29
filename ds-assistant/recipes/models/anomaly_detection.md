@@ -14,7 +14,7 @@ returns: dict with scores (higher = more unusual), flags, share_flagged, model
 prechecks:
   - features encoded and numeric
 requires: [numpy, scikit-learn]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 An anomaly is unusual. Whether it's bad is the reviewer's call. Send the top-scoring rows to a reviewer and record their verdicts: within weeks you have labels, and a supervised model (with threshold_from_cost) will beat this one.

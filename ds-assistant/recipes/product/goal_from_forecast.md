@@ -20,7 +20,7 @@ prechecks:
   - at least two full seasonal cycles of history
   - known one-off events (outages, promotions) marked or removed
 requires: [numpy, pandas, statsmodels]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Two baselines:

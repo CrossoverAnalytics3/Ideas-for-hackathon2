@@ -15,7 +15,7 @@ returns: dict with model, hazards (hazard_ratio, CI, p-value), ph_check (approxi
 prechecks:
   - covariates are known at the start of each unit's observation
 requires: [numpy, pandas, scipy, statsmodels]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 A hazard ratio of 2.0 means the event rate is twice as high at any given time, holding the rest fixed. Below 1 is protective.

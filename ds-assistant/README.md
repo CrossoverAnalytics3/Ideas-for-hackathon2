@@ -1,14 +1,22 @@
-# Data science assistant: the recipe library
+# Data science assistant: 100 tested recipes and the playbooks that route to them
 
-The text library the assistant runs on. Each stage is written as a playbook, each technique as a recipe card with tested code, and the app's job is to match a question to a recipe, fill in its blanks, check it, run it and explain the result.
+LLMs write analysis code fast, and get the method wrong quietly: a test set used twice, a split that leaks, a p-value with no effect size. This project takes the other route. Each technique is a **recipe card** with tested code, each stage of an analysis is a **playbook** that says which question comes next and which recipe answers it, and the LLM's job shrinks to filling in a recipe's arguments.
 
-100 recipes across 9 stages in two tracks: modeling (stages 1 to 5) and product analytics (stages 6 to 9). Every recipe's code runs in the test suite on synthetic data with a known answer (116 tests), and the SQL versions of the core product metrics are run in SQLite and checked against the Python. The library has been run on two real cases, and each one fixed the library: INN Hotels (modeling track) found 2 bugs and 9 gaps, see [`cases/inn_hotels`](cases/inn_hotels/README.md); the product case (Online Retail II and Cookie Cats) found a forecasting failure and 2 missing diagnosis steps, see [`cases/product_case`](cases/product_case/README.md).
+**Status:** the library is complete and tested. The app loop that drives it with an LLM is designed (below) but not built yet.
+
+## What's here
+
+- **100 recipes in two tracks:** modeling (stages 1 to 5: context, EDA, hypothesis tests, build, validate) and product analytics (stages 6 to 9: metrics, experiments, causal inference without an experiment, diagnosing a metric movement).
+- **116 tests.** Every recipe runs on synthetic data with a known answer. The SQL versions of the core product metrics run in SQLite and must match the Python.
+- **Two real cases, and each one fixed the library:**
+  - [INN Hotels](cases/inn_hotels/README.md) (hotel cancellations, modeling track): found 2 bugs and 9 gaps. The headline finding: 37% of bookings are rooms of group bookings that cancel together, so a random train/test split overstates tree models.
+  - [Product case](cases/product_case/README.md) (Online Retail II and Cookie Cats): a goal-setting recipe failed on real seasonal data and was rebuilt; the diagnosis of a 22% revenue drop showed a third of it was the calendar, and an apparent collapse in new customers was an artifact of the log's start date.
 
 ```
 playbooks/   the process: questions in order, the measure, the rule, the gate
 recipes/     one card per technique
-  eda/ tests/ prep/ models/ forecast/ validate/ text/
-cases/       decision contracts; inn_hotels/ holds a full solution and the library run on it
+  eda/ tests/ prep/ models/ forecast/ validate/ text/ product/
+cases/       inn_hotels/ and product_case/: full analyses, and the library run on real data
 dsa/         loader, consistency checker, catalog generator, Claude adapter
 tests/       every recipe exercised on data with a known answer
 CATALOG.md   generated index of all recipes, by stage
@@ -79,9 +87,7 @@ source: [ReneWind, INN Hotels]
 
 ## Where the source tags come from
 
-The `source` field maps each card to the project in your list it came from. Your notebooks aren't in this repo, so I wrote the code from standard practice. Read the tags as a map of where you met each technique; the code itself may differ from what you wrote. Cards tagged "general practice, not in your 9 projects" are the ones I added because business work needs them: forecasting, survival, power analysis, calibration, drift, leakage, fairness by segment, and a few others.
-
-If you paste in your notebook code for a card, keep the entry signature and the tests will tell you if anything broke.
+The `source` field names the course project where each technique was first practiced (FoodHub, E-news Express, ReCell, INN Hotels, EasyVisa, ReneWind, Trade&Ahead and two text projects). The recipe code was written fresh from standard practice and tested here; it isn't copied from those notebooks. Cards tagged "general practice" cover techniques the course projects didn't reach but business work needs: forecasting, survival analysis, power analysis, calibration, drift, leakage checks, fairness by segment, and the whole product analytics track.
 
 ## Known limits
 
@@ -97,3 +103,19 @@ pip install -r requirements.txt
 python -m pytest tests -q
 python -m dsa.catalog   # after adding or editing a card
 ```
+
+## Related projects
+
+The course projects where these techniques were first practiced, each with its own write-up:
+
+- [FoodHub](https://github.com/CrossoverAnalytics3/FoodHub-Analysis-Project): exploratory analysis of food delivery orders
+- [E-news Express](https://github.com/CrossoverAnalytics3/ENews-Express-Business-Statistics): hypothesis tests on a landing page A/B test
+- [ReCell](https://github.com/CrossoverAnalytics3/ReCell-Linear-Regression-Project): linear regression for used device prices
+- [INN Hotels](https://github.com/CrossoverAnalytics3/INN-Hotels-Project-Supervised-Learning-Classification): cancellation prediction, with the 2026 revisit
+- [EasyVisa](https://github.com/CrossoverAnalytics3/EasyVisa-Project-Ensemble-Techniques): ensemble classifiers for visa certification
+- [Trade&Ahead](https://github.com/CrossoverAnalytics3/Trade-Ahead): clustering NYSE stocks
+- [Document Q&A and text-to-SQL assistant](https://github.com/CrossoverAnalytics3/Langchain_Assistant): two of the text recipes as a small working app
+
+## How this was built
+
+With AI assistance (Claude Code); the commits are co-authored accordingly. The working rule throughout: no number goes in a write-up unless executed code produced it, and every recipe ships with a test.

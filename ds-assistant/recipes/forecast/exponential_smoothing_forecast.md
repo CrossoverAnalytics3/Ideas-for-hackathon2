@@ -17,7 +17,7 @@ prechecks:
   - at least two full seasons of history when seasonal
   - no missing periods
 requires: [pandas, statsmodels]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Damped trends are the safer default for business series; undamped trends shoot off over long horizons. Use `mul` seasonality when December's spike grows as sales grow. Judge it with forecast_backtest against the seasonal naive baseline, not by AIC alone.

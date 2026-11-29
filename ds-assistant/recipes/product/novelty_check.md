@@ -17,7 +17,7 @@ returns: dict with daily (lift per day), slope (change in lift per day), slope_p
 prechecks:
   - at least 1 to 2 weeks of data (fewer days can't separate a trend from noise)
 requires: [numpy, pandas, scipy]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 A novelty effect shows as a lift that starts high and shrinks day by day; a learning effect shows the opposite. `wearing_off` is True when the trend is significantly downward and the late lift is under half the early one. If it is, use the late days (or users exposed for several weeks) to estimate the lasting effect, which is the one the forecast should carry.

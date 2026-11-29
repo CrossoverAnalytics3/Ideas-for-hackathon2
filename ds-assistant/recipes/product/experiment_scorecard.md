@@ -16,7 +16,7 @@ prechecks:
   - metrics and guardrails chosen before the test started
   - test ran for its planned duration
 requires: [numpy, pandas, scipy]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 The decision rule, in order:

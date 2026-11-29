@@ -14,7 +14,7 @@ returns: DataFrame with actual, expected, deviation, robust_z, flagged (rows wit
 prechecks:
   - holidays and known events listed separately, so flags can be explained
 requires: [numpy, pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Each day is compared with the median of the same weekday over the previous few weeks, which removes the weekly cycle. The deviation is scaled by its typical size (the median absolute deviation over the whole history), so one wild day doesn't hide the next. A |z| above 3 is unusual; below 2 is normal noise and needs no explanation.

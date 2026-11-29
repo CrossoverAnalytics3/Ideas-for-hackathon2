@@ -14,7 +14,7 @@ returns: DataFrame with one row per feature, single-feature cross-validated AUC,
 prechecks:
   - y is 0/1
 requires: [pandas, numpy, scikit-learn]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 A single column that predicts the target with AUC above 0.95 is almost always leakage: it's recorded after the outcome (a cancellation fee, a "days late" field) or it's the target in disguise. Ask "would I know this value at the moment I need to predict?" for every flagged column.

@@ -17,7 +17,7 @@ prechecks:
   - treated and control units followed parallel trends before the change (pretrend_p is the check)
   - nothing else changed for the treated units at the same time
 requires: [numpy, pandas, statsmodels]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 The effect is (treated after - treated before) - (control after - control before): the control group's change stands in for what would have happened anyway. It's only as good as that stand-in, so check `pretrend_p`. A small p means the groups were already drifting apart before the change, and the estimate mixes that drift with the effect.

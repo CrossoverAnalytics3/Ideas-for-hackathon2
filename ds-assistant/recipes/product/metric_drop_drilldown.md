@@ -17,7 +17,7 @@ returns: dict with total_change, and per dimension a table of base, current, cha
 prechecks:
   - the metric adds up across rows (counts and sums, not rates; for rates use mix_rate_decomposition)
 requires: [pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Each segment's share of the total change says where the movement happened. A dimension where one value carries most of the change (one country, one app version) points to a specific cause; a change spread evenly across every value points to something global (seasonality, a pricing change, a tracking change).

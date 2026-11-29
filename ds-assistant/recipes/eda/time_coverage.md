@@ -13,7 +13,7 @@ returns: dict with start, end, periods_expected, periods_present, missing_period
 prechecks:
   - date column parses as datetime
 requires: [pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Missing periods break forecasts and seasonal models. A sudden jump in rows per period usually means a system change (new tracking, a merged source), and models will learn it as a real change.

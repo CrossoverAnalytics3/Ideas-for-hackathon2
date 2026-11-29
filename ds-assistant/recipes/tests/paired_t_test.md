@@ -14,7 +14,7 @@ prechecks:
   - before and after are matched on the same unit
   - no other change happened at the same time (or the comparison needs a control group)
 requires: [numpy, scipy]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Pairing removes the unit-to-unit noise, so it detects smaller changes than a two-sample test. But before/after alone can't separate your change from seasonality; a control group can.

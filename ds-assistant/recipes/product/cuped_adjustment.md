@@ -15,7 +15,7 @@ returns: dict with diff (adjusted), ci_low, ci_high, p_value, diff_unadjusted, s
 prechecks:
   - the covariate is measured entirely before assignment (otherwise the treatment can leak into it)
 requires: [numpy, scipy]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 CUPED subtracts the part of each user's result that their pre-period behavior already predicted. The estimate stays unbiased because the pre-period can't be affected by the treatment, and the confidence interval narrows by roughly the square root of `1 - variance_reduction`. A 40% variance reduction is like running the test with 1.7 times the users.

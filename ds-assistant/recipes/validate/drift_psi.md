@@ -14,7 +14,7 @@ returns: DataFrame with psi and status (stable, watch, shifted) per column
 prechecks:
   - same feature definitions in both tables
 requires: [numpy, pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 PSI compares the share of rows in each bin. The common convention is under 0.1 stable, 0.1 to 0.25 worth watching, above 0.25 a real shift. That convention comes from credit scoring; PSI has no p-value. A shifted top feature is a reason to recheck model performance before trusting new scores.

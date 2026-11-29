@@ -15,7 +15,7 @@ returns: dict with train (encoded via cross-fitting), others (encoded with the f
 prechecks:
   - split done; encoder fit on train only
 requires: [scikit-learn, pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Each level becomes a smoothed average of the target for that level. sklearn's `fit_transform` cross-fits on train, so a row's own target never feeds its own encoding. That's the whole point; don't replace it with `fit` then `transform` on train.

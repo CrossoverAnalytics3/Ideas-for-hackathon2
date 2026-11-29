@@ -17,7 +17,7 @@ returns: dict with n_per_group and mde (one of them solved), relative_mde if bas
 prechecks:
   - std measured per randomization unit (per user, not per session)
 requires: [numpy, scipy]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Revenue-type metrics are heavy-tailed, so their standard deviation is large and so is the MDE. Two levers shrink it without more traffic: CUPED (a 30 to 50% variance reduction is common when last month's value predicts this month's; measure yours) and capping extreme values. Halving the variance halves the users needed.

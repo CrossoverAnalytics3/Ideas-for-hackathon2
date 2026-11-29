@@ -15,7 +15,7 @@ returns: dict with ratio_a, ratio_b, diff, relative_lift, ci_low, ci_high, p_val
 prechecks:
   - one row per randomized user, with both sums for that user
 requires: [numpy, scipy]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Sessions from the same user aren't independent, so treating each session as a separate trial (`se_naive`) understates the uncertainty and produces false wins. The delta method computes the variance of the ratio from per-user sums, which respects the unit that was randomized. If `se_delta` is much bigger than `se_naive`, a session-level analysis would have been overconfident.

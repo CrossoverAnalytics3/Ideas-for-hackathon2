@@ -14,7 +14,7 @@ returns: dict with model, rate_ratios (exp(coef), CI, p-value), dispersion, over
 prechecks:
   - y_train has no negatives
 requires: [numpy, pandas, statsmodels]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 A rate ratio of 1.15 means each one-unit rise multiplies the expected count by 1.15. Dispersion well above 1 (more spread than Poisson allows) makes p-values too small; switch to a negative binomial GLM, as the suggestion says.

@@ -14,7 +14,7 @@ returns: dict with train, val, test DataFrames and their date ranges
 prechecks:
   - features are computed only from data before each row's date
 requires: [pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Train is the past, validation the near future, test the latest period. If validation scores drop a lot versus a random split, the random split was leaking the future.

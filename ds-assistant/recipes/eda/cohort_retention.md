@@ -14,7 +14,7 @@ returns: dict with counts (customers active by cohort x period number) and reten
 prechecks:
   - dates parse; one customer can appear many times
 requires: [pandas]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Read across a row: how a cohort decays. Read down a column: whether newer cohorts retain better at the same age. The diagonal edge is the data cutoff, not churn.

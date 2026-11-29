@@ -16,7 +16,7 @@ returns: dict with n_per_group_a, n_per_group_b, total, target_rate
 prechecks:
   - the minimum effect comes from the business (what change pays for the work), not from what the data happens to show
 requires: [numpy, statsmodels]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Small effects on small base rates need huge samples. If the total is bigger than your traffic over the test window, raise the minimum effect, run longer, or pick a more frequent metric.

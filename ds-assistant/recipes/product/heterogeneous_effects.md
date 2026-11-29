@@ -17,7 +17,7 @@ returns: dict with table (per segment n, diff, CI, p, Holm-adjusted p) and inter
 prechecks:
   - the segment is known before assignment (a segment defined by post-treatment behavior is biased)
 requires: [numpy, pandas, scipy, statsmodels]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Start with `interaction_p`: if it's large, the data can't tell the segments apart, and segment-level "wins" are noise. If it's small, read the Holm-adjusted p-values to see which segments differ. With 10 segments, one will look significant by chance about 40% of the time without correction.

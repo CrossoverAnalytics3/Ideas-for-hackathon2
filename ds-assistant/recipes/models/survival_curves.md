@@ -14,7 +14,7 @@ returns: dict with per-group curve (time, survival), median time, survival at_ti
 prechecks:
   - censored units are kept, not dropped
 requires: [numpy, pandas, statsmodels]
-source: [general practice, not in your 9 projects]
+source: [general practice]
 ---
 ## Read it
 Kaplan-Meier curves use the still-active customers correctly: they count as "survived so far". Dropping them, or averaging tenure of churned customers only, makes churn look faster than it is. The log-rank test asks whether curves differ anywhere along the way.
