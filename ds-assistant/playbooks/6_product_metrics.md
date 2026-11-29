@@ -11,12 +11,20 @@ Inputs: decision contract (Stage 1), event log
    Measure: a metric tree (north star = users x frequency x value per use)
    Rule: every node has an owner and moves independently
    Recipe: metric_tree_decomposition
+2b. Does the metric measure what its name claims?
+   Measure: the link between the quick metric and the slow outcome it stands for, overall and within segments; past experiments where both were measured
+   Rule: no link, or a link in only some segments -> it's a label; pick another metric or measure the outcome directly
+   Recipe: proxy_metric_validation
 3. What could get worse while the north star improves (guardrails)?
    Measure: latency, crash rate, unsubscribes, complaints, revenue per user
    Recipe: none (they become guardrails in experiment_scorecard)
 4. How many people use the product, and how often?
    Measure: DAU, WAU, MAU on 28-day windows, stickiness
    Recipe: engagement_metrics
+4b. What flows are behind the active count?
+   Measure: new, retained, resurrected and churned per period; quick ratio
+   Rule: explain a change in the count with the flows, never with the count alone
+   Recipe: growth_accounting
 5. Where do users drop out of the main flow?
    Measure: step-to-step conversion in order, within a stated window
    Recipe: funnel_conversion

@@ -23,6 +23,7 @@ Recall weights every case equally; this weights them by money. If a model catche
 
 ## Common mistakes
 - Quoting captured value without the wrongly flagged share next to it.
+- Planning against the captured total when rows share a cause (rooms of one group booking). The total holds on average; a single night can miss it badly. Run clumped_outcome_simulation.
 
 ## Code
 ```python

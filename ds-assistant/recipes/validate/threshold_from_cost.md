@@ -13,6 +13,7 @@ inputs:
 returns: dict with best (t, cost, tp, fp, fn, tn) and curve (cost at every threshold tried)
 prechecks:
   - probabilities come from validation data, never test
+  - each case is a small, repeated decision, so summing costs is fair; one-off or irreversible decisions need ensemble_vs_time_average first
 requires: [numpy, scikit-learn]
 source: [ReneWind, INN Hotels]
 ---

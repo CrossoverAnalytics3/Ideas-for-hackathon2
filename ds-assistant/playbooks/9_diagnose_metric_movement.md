@@ -22,7 +22,8 @@ Inputs: the metric, its definition (Stage 6), daily history, dimensions
    Recipe: mix_rate_decomposition
 6. What changed at the same time?
    Measure: launches, experiments, marketing, pricing, competitor moves, seasonality last year
-   Recipe: none
+   Rule: a suspect that acts with a delay (spend, signups, wait times) -> measure the delay before ruling it in or out
+   Recipe: response_lag
 
 Output: a short note: what moved, by how much, where, the most likely cause, and what would confirm it
 Gate: no cause is reported without the step that rules out measurement problems

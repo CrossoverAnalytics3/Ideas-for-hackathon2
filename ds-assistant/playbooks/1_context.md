@@ -23,6 +23,14 @@ Output: `cases/<case>.md`, filled from `cases/_template.md`
 5. What happens today without a model?
    Measure: the current rule and its results (the baseline policy)
    Recipe: none (used later by baseline_comparison and business_impact)
+5a. What are we assuming, and what would change the decision?
+   Measure: every term defined, every assumption listed, and the result that would reverse the recommendation, written before the data is opened
+   Rule: no result could reverse it -> the decision is already made; say so and skip the analysis
+   Recipe: none
+5c. How big and how final is the decision?
+   Measure: repeated or one-off, share of the budget at stake, reversible or permanent, whether outcomes share a cause
+   Rule: one-off, large or permanent -> expected value alone won't carry the recommendation (Stage 5, question 11b)
+   Recipe: none
 5b. Is this a product question rather than a prediction?
    Measure: whether the decision is about a metric, a launch, an experiment or a metric that moved
    Rule: yes -> the product track: metrics (Stage 6), experiments (Stage 7), no experiment possible (Stage 8), a metric moved (Stage 9)

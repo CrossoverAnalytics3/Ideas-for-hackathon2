@@ -18,6 +18,7 @@ returns: dict with net value of the model and of two baseline policies (act on n
 prechecks:
   - counts come from the test set via holdout_final_eval, or are clearly labeled as validation
   - money values come from the case file, agreed with the business
+  - the decision is small and repeated many times; for a one-off or irreversible decision run ensemble_vs_time_average, and when errors arrive together run clumped_outcome_simulation
 requires: [none]
 source: [ReneWind, INN Hotels]
 ---
@@ -30,6 +31,7 @@ Always compare against the policies the business could follow without a model. I
 ## Common mistakes
 - Reporting gross savings without subtracting the cost of false alarms.
 - Comparing to "do nothing" only, when "act on everyone" is cheaper than it sounds.
+- Reading the total as a promise. It's an average over many cases; one large or clumped loss can sit far from it.
 
 ## Code
 ```python

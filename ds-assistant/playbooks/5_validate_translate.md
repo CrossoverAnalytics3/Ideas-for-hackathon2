@@ -41,6 +41,11 @@ Inputs: candidate models, validation data, decision contract
     Measure: net value vs "act on nobody" and "act on everyone"
     Rule: no agreed costs but rows carry money (revenue, order value) -> value_capture
     Recipe: business_impact, value_capture
+11b. Is expected value a safe guide for this decision?
+    Measure: how often the decision repeats, its size against the budget that absorbs a loss, whether it can be undone, whether errors arrive together
+    Rule: one-off, large or hard to undo -> ensemble_vs_time_average before quoting an expected value
+    Rule: the plan depends on a count and units share a cause (group bookings, one employer, one production line) -> clumped_outcome_simulation
+    Recipe: ensemble_vs_time_average, clumped_outcome_simulation
 12. How will we know when it breaks?
     Measure: PSI per feature on each new batch
     Rule: PSI over 0.25 on a top feature -> recheck performance before trusting scores

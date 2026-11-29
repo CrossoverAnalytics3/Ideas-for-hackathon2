@@ -17,6 +17,16 @@ Date agreed: <yyyy-mm-dd>
 - **Volume:** <cases per month, used to scale business_impact>
 - **Capacity:** <how many cases the team can act on per period, if limited>
 - **Success:** <the number that would make this worth shipping>
+- **Scope:** <repeated how often / one-off; share of the budget at stake each time; can it be undone; do outcomes share a cause (groups, one event)>
+
+## Definitions and assumptions (written before the data is opened)
+
+| Term or assumption | By this we mean specifically | How it could be wrong | Checked by |
+|---|---|---|---|
+| <"active user"> | <did X at least once in 28 days> | <bots, test accounts> | <recipe or query> |
+| <rows are independent> | <one row = one decision by one customer> | <group bookings, households> | <duplicate_groups> |
+
+**What would change the decision:** <the result that would reverse the recommendation; if none, say so>
 
 ## Rules (set once, used by the playbooks)
 
